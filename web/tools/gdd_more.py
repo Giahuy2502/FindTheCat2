@@ -1,0 +1,152 @@
+# Nội dung trang tính năng, phần 2: kinh tế, quảng cáo, Home, hệ thống. Cùng khuôn với gdd_core.py
+from gdd_core import f
+ECO, ADS, HOME, SYS = "economy", "ads", "home", "system"
+
+f("thanh-thuong", ECO, "Thanh thưởng (Reward Progress)", "Thanh ở Home đầy dần theo số level, thưởng kính lúp.",
+  "Level 1", "Dưới tên mèo ở Home", ["kinh-lup", "man-home"],
+  ["Xong mỗi level thanh tăng một nấc.", "Đầy thanh nhận kính lúp, rồi thanh dài hơn."],
+  ["[P] Thanh đầu 4 level, thưởng 2 kính lúp. Thanh sau dài 16 level, cũng 2 kính lúp.", "[G] Các thanh tiếp theo: 16 level nhận 1 kính, rồi 26 level nhận 1 kính.", "[I] Phần thưởng thưa dần rất nhanh: từ 0,5 kính mỗi level xuống khoảng 0,04. Về sau người chơi phải nhờ video, vòng quay hoặc gói tuần."],
+  [("Xong level", "Giao diện", "P", "Thanh ở Home tăng 1."), ("Đầy thanh", "Giao diện", "P", "Màn Congratulations. Nhận thường, hoặc xem video để nhân 3."), ("Thanh mới", "Giao diện", "P", "Dài hơn thanh trước.")],
+  ["Thanh đầu thật ngắn để người chơi nhận quà trong 10 phút đầu.", "Đừng để thưởng giảm quá gắt: người chơi lâu năm là người đáng giữ nhất."],
+  "Danh sách thanh cho sẵn, mỗi thanh gồm số nấc và phần thưởng ở nấc cuối.",
+  [("Thanh 1", "4 level, 2 kính lúp", "P"), ("Thanh 2", "16 level, 2 kính lúp", "P"), ("Thanh 3 và tiếp", "16 level, 1 kính; sau đó 26 level, 1 kính", "G")],
+  [("Nhận thưởng thanh", ["Xong level cuối của thanh", "Cộng kính lúp"], "Game", "Thanh đầy", "", "Bắt đầu thanh mới")],
+  [("reward_parameters", "4, 16, 16, 26 level", "Độ dài thanh và phần thưởng"), ("level_end_rewarded_multiplier", "3", "Hệ số nhân thưởng khi xem video")],
+  [("Thanh vàng", "Tiến độ và số kính ở cuối")], [], ("nhan3", "home"))
+
+f("vong-quay", ECO, "Vòng quay (Wheel of Cats)", "Mỗi ngày một lượt miễn phí, thêm năm lượt đổi bằng video. Chỉ thưởng kính lúp.",
+  "Level 16", "Biểu tượng bên phải Home", ["kinh-lup", "quang-cao-thuong"],
+  ["Vòng 8 ô, thưởng 1 đến 6 kính lúp.", "Trúng ô nào thì ô đó tăng giá trị cho lượt sau."],
+  ["[P] Các ô: 6, 4, 3, 2, 2, 1, 1, 1 kính lúp. Sáu chấm trên nút là sáu lượt trong ngày.", "[P] Lượt đầu ghi Free. Các lượt sau có biểu tượng video.", "[P] Mình trúng ô x1, rồi ô đó đổi thành x2 cho lượt sau. Chi tiết này khiến lượt quay kế tiếp hấp dẫn hơn.", "[R] Có người quay nhiều lần không bao giờ trúng ô 6."],
+  [("Mở vòng quay", "Người chơi", "P", "Biểu tượng ghi Free và số lượt."), ("Quay miễn phí", "Người chơi", "P", "Khoảng 5 giây."), ("Nhận kính", "Giao diện", "P", "Ô vừa trúng tăng thêm 1."), ("Quay tiếp", "Người chơi", "P", "Mỗi lượt một video.")],
+  ["Ô tăng giá trị sau mỗi lần trúng: lý do nhẹ nhàng để quay thêm.", "Ghi rõ tỉ lệ từng ô."],
+  "Giá trị ô và tỉ lệ đặt từ xa. Số lượt tính theo ngày.",
+  [("Lượt miễn phí", "1 mỗi ngày", "P"), ("Lượt đổi video", "5", "P"), ("Ô lớn nhất", "6 kính lúp", "P"), ("Trung bình 8 ô nếu chia đều", "2,5 kính lúp", "I")],
+  [("Quay", ["Bấm Free hoặc Spin", "Xem video nếu là lượt trả", "Nhận kính lúp"], "Người chơi", "Còn lượt trong ngày", "Từ level 16", "Thêm 1 đến 6 kính lúp")],
+  [("fortunewheel_parameters", "bật, level 16, 1 miễn phí, 5 trả", "Các ô, số lượt, bật tăng giá trị ô")],
+  [("Vòng hình mặt mèo", "Mũi là nút giữa"), ("Sáu chấm", "Số lượt còn lại")], ["Tỉ lệ thật của từng ô."], ("quay", "quay2"))
+
+f("cat-club", ECO, "Cat Club và No Ads", "Gói tuần 105.000 đồng tự bật lên trước level 7. Gói mua một lần không thấy đâu.",
+  "Level 7", "Popup tự bật, sau đó là biểu tượng VIP ở Home", ["quang-cao-giua", "kinh-lup"],
+  ["Gói tuần bỏ quảng cáo và tặng kính lúp mỗi ngày.", "Store có liệt kê No Ads mua một lần, nhưng trong game mình không thấy."],
+  ["[P] Popup “Remove Ads!” tự hiện trước level 7, giá 105.000 đồng mỗi tuần, kèm 4 kính lúp mỗi ngày.", "[P] Lúc popup hiện, mình chưa gặp quảng cáo nào. Người chơi được mời trả tiền để bỏ thứ chưa thấy.", "[P] Trên popup không có lựa chọn mua một lần.", "[S] App Store Mỹ ghi Cat Club 3,99 USD và No Ads 8,99 USD. [R] Khoảng 26/83 review điểm thấp nhắc tới giá.", "[I] Tính tròn năm, gói tuần là 5,46 triệu đồng."],
+  [("Trước level 7", "Giao diện", "P", "Popup tự bật."), ("Đóng", "Người chơi", "P", "Nút X rõ ràng."), ("Biểu tượng VIP", "Giao diện", "P", "Nằm lại ở góc phải Home."), ("Lặp lại", "Giao diện", "G", "Mỗi 50 level, tối đa 5 lần.")],
+  ["Mời mua sau khi người chơi đã gặp quảng cáo đầu tiên, không phải trước.", "Đặt gói mua một lần cạnh gói tuần.", "Ghi giá theo tháng để người chơi so được."],
+  "Popup có điều kiện level và số lần lặp. Mua xong thì tắt quảng cáo và cộng kính lúp hằng ngày.",
+  [("Giá ở Việt Nam", "105.000 đồng mỗi tuần", "P"), ("Một năm", "5.460.000 đồng", "I"), ("Kính lúp", "4 mỗi ngày", "P"), ("No Ads trên App Store Mỹ", "8,99 USD, mua một lần", "S")],
+  [("Popup tự bật", ["Hiện trước level 7", "Mua hoặc đóng"], "Game", "Tới level 7", "Chưa mua", "Biểu tượng VIP ở lại Home")],
+  [("subscription_parameters", "bật, level 7, lặp mỗi 50 level, 5 lần", "Popup Cat Club"), ("noad_parameters", "không tự bật, có nút menu", "Gói mua một lần"), ("starterpack_parameters", "level 25, 25 kính lúp", "Gói khởi đầu")],
+  [("Popup Remove Ads", "Giá theo tuần, nút X"), ("Biểu tượng VIP", "Góc phải Home")], ["Nút No Ads có hiện ở vùng khác không."], ("club",))
+
+f("quang-cao-giua", ADS, "Quảng cáo toàn màn hình và banner", "@ADS_TAG@",
+  "Theo thời gian chơi, không theo level", "Tự hiện", ["cat-club", "vong-doi"],
+  ["Người mới được miễn quảng cáo khoảng 25 phút đầu.", "Sau đó quảng cáo hiện giữa hai level, cách nhau tối thiểu 60 đến 120 giây."],
+  ["@ADS_1@", "@ADS_2@", "[G] Cấu hình: miễn 1.500 giây cho người mới, sau đó cách nhau 120 giây và giảm dần tới 60. Có cả khi thua và khi quay lại từ ứng dụng khác.", "[R] Người chơi kể quảng cáo bắt đầu ở level 10, 12, 17 hoặc 25. [I] Mốc tính theo phút giải thích được sự khác nhau này."],
+  [("25 phút đầu", "Người chơi", "G", "Không quảng cáo."), ("Hết thời gian miễn", "Giao diện", "G", "Quảng cáo hiện khi xong level."), ("Các level sau", "Giao diện", "G", "Cách nhau 60 đến 120 giây.")],
+  ["Tính theo phút thay vì theo level: người chơi chậm không bị phạt.", "Nói trước khi giai đoạn miễn phí kết thúc.", "Khoảng cách tối thiểu 180 giây, dài hơn nửa level."],
+  "Mỗi lần xong level, game kiểm ba điều: đã qua thời gian miễn, đã đủ khoảng cách, đã tải được quảng cáo.",
+  [("Miễn cho người mới", "1.500 giây", "G"), ("Khoảng cách", "120 giảm tới 60 giây", "G"), ("Level tối thiểu", "4", "G"), ("Khi thua", "Có, theo cấu hình", "G"), ("Banner", "Từ level 4, không có ở Home", "G")],
+  [("Hiện quảng cáo sau level", ["Kiểm thời gian miễn", "Kiểm khoảng cách", "Hiện quảng cáo"], "Game", "Xong level", "Chưa mua gói bỏ quảng cáo", "Về Home sau quảng cáo")],
+  [("ad_parameters", "level 4, miễn 1.500 giây", "Thời điểm bắt đầu"), ("interstitial_interval_parameter", "120 xuống 60 giây", "Khoảng cách"), ("game_fail_interstitial_parameters", "bật", "Quảng cáo khi thua"), ("in_level_interstitial_parameter", "tắt", "Quảng cáo giữa level"), ("banner_close_button_parameter", "1", "Banner có nút đóng")],
+  [], ["@ADS_UNK@"], ("banner",))
+
+f("quang-cao-thuong", ADS, "Video có thưởng", "Sáu chỗ người chơi tự chọn xem video.",
+  "Level 8 trở đi", "Nút có biểu tượng phát video", ["vong-quay", "radar", "san-chia-khoa", "tim-dong-ho"],
+  ["Tất cả đều tự nguyện, có biểu tượng video trên nút.", "Phần lớn đổi lấy kính lúp hoặc thời gian."],
+  ["[P] Chỗ đã thấy: chơi tiếp khi thua Daily, đũa phép cuối level, 5 lượt quay, nhân đôi chìa khóa 5 phút, nhân 3 kính lúp khi nhận thanh thưởng.", "[G] Thêm một chỗ trong file: cộng 60 giây khi hết giờ ở Daily.", "[I] Chỗ tốt nhất là đũa phép: hiện đúng lúc người chơi cần."],
+  [("Thấy nút", "Người chơi", "P", "Biểu tượng phát video cạnh phần thưởng."), ("Xem", "Người chơi", "G", "Hết video mới nhận thưởng."), ("Nhận", "Giao diện", "G", "Quay lại đúng chỗ.")],
+  ["Vừa xem video tự nguyện thì bỏ qua quảng cáo kế tiếp.", "Cùng một biểu tượng cho mọi nút video."],
+  "Các chỗ gọi chung một hàm hiện video, trả phần thưởng khi xem hết.",
+  [("Số chỗ", "6", "P"), ("Bỏ quảng cáo sau khi xem video", "Mặc định tắt", "G")],
+  [("Đổi video lấy thưởng", ["Bấm nút", "Xem hết", "Nhận thưởng"], "Người chơi", "Muốn thêm trợ giúp", "Có quảng cáo sẵn", "Thêm kính lúp, giờ, hoặc lượt")],
+  [("inter_cooldown_reset_after_rewarded_video", "0", "Xem video xong không được lùi quảng cáo kế tiếp")], [], ["Độ dài video thật."], ("nhan3", "thua", "quay2", "chia"))
+
+f("man-home", HOME, "Màn Home", "Một nút lớn, một chú mèo, còn lại là biểu tượng nhỏ ở hai cạnh.",
+  "Sau level 1", "Tự về sau mỗi level", ["album-meo", "thanh-thuong", "thu-thach-ngay"],
+  ["Giữa màn là mèo của nhóm level, bên dưới là nút Level.", "Tính năng chưa mở vẫn hiện, khóa xám kèm số level."],
+  ["[P] Nút Level là vật nổi nhất màn hình, xanh lá hoặc tím.", "[P] Biểu tượng khóa ghi sẵn Lvl 16, Lvl 25: người chơi biết còn gì phía trước.", "[P] Chấm đỏ báo có quà hoặc việc chưa xem.", "[P] Từ level 26, Home có hai thẻ lớn cạnh nhau: Epic Journey và Daily Challenge.", "[I] Tới level 16 có 7 biểu tượng quanh nút chính, bắt đầu hơi đông."],
+  [("Về Home", "Giao diện", "P", "Chấm tiến độ và thanh thưởng chạy lên."), ("Popup nếu có", "Giao diện", "P", "Sự kiện mới, gói tuần, xin đánh giá."), ("Bấm Level", "Người chơi", "P", "Vào level kế tiếp.")],
+  ["Một nút chính, một phần thưởng lớn ở giữa.", "Hiện tính năng khóa kèm số level.", "Giới hạn 5 biểu tượng phụ."],
+  "Home đọc tiến độ, vẽ mèo nhóm, thanh thưởng và các biểu tượng theo điều kiện mở.",
+  [("Biểu tượng ở level 16", "Album, nhiệm vụ, Key Hunt, cài đặt, VIP, vòng quay, thẻ Daily", "P"), ("Popup tự bật tới level 16", "4: xin đánh giá, gói tuần, Key Hunt, mèo album", "P")],
+  [("Chơi tiếp", ["Bấm nút Level"], "Người chơi", "Ở Home", "", "Vào level")],
+  [("banner_ad_parameters", "không có ở menu", "Home không banner")],
+  [("Thẻ Daily Challenge", "Trên cùng, giữa"), ("Mèo và tên nhóm", "Giữa màn"), ("Thanh thưởng", "Dưới mèo"), ("Nút Level", "Xanh, tím khi là level khó")], [], ("home30", "home", "kho"))
+
+f("cai-dat", HOME, "Cài đặt", "Âm thanh, nhạc, chế độ tối, ngôn ngữ, hỗ trợ. Gọn trong một bảng.",
+  "Level 1", "Bánh răng ở Home và trong level", ["phan-hoi"],
+  ["Ba nút tròn: tiếng, nhạc, chế độ tối.", "Trong level có thêm nút về Home."],
+  ["[P] Có nút chế độ tối (hình trăng), hợp với người chơi trước khi ngủ.", "[P] Có nút đổi ngôn ngữ, dù App Store chỉ ghi tiếng Anh.", "[P] Không có nút tắt riêng giọng đọc, không có nút khôi phục mua hàng trong bảng này."],
+  [("Bấm bánh răng", "Người chơi", "P", "Bảng gỗ hiện giữa màn."), ("Chọn", "Người chơi", "P", "Bật tắt ngay."), ("Đóng", "Người chơi", "P", "Nút X.")],
+  ["Chế độ tối nên có từ đầu với game chơi trước khi ngủ.", "Tách nhạc, tiếng động, giọng nói."],
+  "Lưu lựa chọn trên máy, áp dụng ngay.",
+  [("Phiên bản hiện trong bảng", "1.23.0", "P")],
+  [("Về Home giữa level", ["Mở cài đặt", "Bấm Home"], "Người chơi", "Muốn dừng level", "Đang trong level", "Về Home")],
+  [("night_mode_default", "0", "Chế độ tối mặc định tắt"), ("music_default_enabled", "1", "Nhạc mặc định bật")],
+  [("Ba nút tròn", "Tiếng, nhạc, chế độ tối"), ("Support", "Gửi thư hỗ trợ"), ("Languages", "Đổi ngôn ngữ"), ("Delete Account", "Xóa dữ liệu tài khoản")], ["Danh sách ngôn ngữ."], ("caidat",))
+
+f("khoi-dong", HOME, "Màn tải và số liệu cộng đồng", "Trong lúc tải, game cho thấy bao nhiêu người đang chơi.",
+  "Mỗi lần mở", "Tự động", ["huong-dan", "tai-level"],
+  ["Mèo theo mùa (đang là Giáng sinh), một câu nhẹ nhàng, thanh tải.", "Bên dưới là số ván hôm nay và số người đang chơi."],
+  ["[P] Hiện “26 million Games Today” và “156k Playing Now”.", "[P] Câu chủ đề: “30 minutes a day. Good company: a cozy moment with the cats”.", "[I] Con số lớn trong lúc chờ là bằng chứng đông người chơi, không tốn thêm màn nào. Mình không kiểm chứng được số này."],
+  [("Mở game", "Người chơi", "P", "Màn trắng, logo, mèo mùa lễ."), ("Tải xong", "Giao diện", "P", "Vào level 1 ở lần đầu, vào Home ở các lần sau.")],
+  ["Dùng thời gian chờ để nói một điều đáng tin.", "Đổi mèo theo mùa: rẻ mà thấy game còn sống."],
+  "Hiện ảnh theo mùa, lấy số liệu và cấu hình từ mạng rồi vào game.",
+  [("Số ván hôm nay", "26 triệu", "P"), ("Đang chơi", "156 nghìn", "P")],
+  [("Mở game", ["Tải cấu hình", "Kiểm cảnh đã tải"], "Người chơi", "Bấm biểu tượng", "", "Vào Home hoặc level 1")],
+  [("dummy_app_start_parameters", "bật màn số liệu", "Hiện số người chơi")], [("Thanh tải kẹo", "Theo mùa")], [], ("tai",))
+
+f("danh-gia", HOME, "Xin đánh giá và chia sẻ", "Xin sao ngay sau level 2, lúc người chơi chưa gặp quảng cáo.",
+  "Level 3", "Popup tự bật", ["album-meo"],
+  ["Popup Rate Us hiện sớm.", "Nút chia sẻ nằm ở màn nhận mèo."],
+  ["[P] Popup hiện sau level 2, khoảng 5 phút đầu.", "[G] Lặp lại mỗi 30 level, tối đa 3 lần.", "[I] Hỏi trước khi có quảng cáo là một lý do hợp lý khiến điểm Google Play cao tới 4,92, trong khi review chữ khắt khe hơn nhiều."],
+  [("Sau level 2", "Giao diện", "P", "Popup xin sao."), ("Đóng hoặc chấm", "Người chơi", "P", "Mình đóng, không chấm.")],
+  ["Xin đánh giá ngay sau khoảnh khắc vui, ví dụ lúc nhận mèo.", "Điểm sao chỉ phản ánh lúc hỏi. Muốn biết thật thì đọc review chữ."],
+  "Điều kiện theo level và số lần đã hiện.",
+  [("Lần đầu", "Sau level 2", "P"), ("Lặp lại", "Mỗi 30 level, 3 lần", "G")],
+  [("Xin đánh giá", ["Hiện popup", "Chấm hoặc đóng"], "Game", "Tới level 3", "Chưa đủ 3 lần", "Mở trang store nếu chấm")],
+  [("rate_us_parameters", "bật, level 3, lặp 30, tối đa 3", "Điều kiện popup")], [("Popup Rate Us", "5 sao")], [])
+
+f("tai-level", SYS, "Tải level từ mạng", "10 level nằm sẵn trong máy, phần còn lại tải dần trước khi cần.",
+  "Level 1", "Chạy ngầm", ["vong-doi", "cau-hinh-tu-xa"],
+  ["Ứng dụng chỉ mang theo 10 level đầu.", "Khi chơi, game tải trước khoảng 10 level và xóa bớt cảnh cũ."],
+  ["[P] Khi ở level 10, các cảnh tới level 20 đã nằm trong bộ nhớ đệm. Tới level 16 thì có cảnh của level 25, còn các cảnh level 11 đến 14 đã bị xóa.", "[P] Vì tải trước nên không lần nào phải chờ khi bấm Level.", "[I] Nhờ vậy studio thêm hoặc đổi level mà không cần cập nhật ứng dụng. Chơi offline chỉ được vài level đã tải, đúng như review phàn nàn."],
+  [("Mở game", "Hệ thống", "G", "Lấy danh sách level theo nhóm."), ("Tải trước", "Hệ thống", "P", "Khoảng 10 level kế tiếp."), ("Vào level", "Hệ thống", "P", "Đọc cảnh từ máy."), ("Dọn", "Hệ thống", "P", "Xóa cảnh đã chơi.")],
+  ["Tải trước 10 level là đủ cho hơn nửa giờ mất mạng.", "Ghi rõ với người chơi: chơi offline được bao nhiêu level."],
+  "Mỗi cảnh là một gói riêng trên máy chủ tĩnh. Bộ đệm giữ số gói cố định.",
+  [("Level có sẵn", "10", "G"), ("Tải trước", "10 level", "G"), ("Tải cùng lúc", "4 gói", "G")],
+  [("Tải trước cảnh", ["Kiểm bộ đệm", "Tải gói còn thiếu", "Xóa gói cũ"], "Hệ thống", "Xong một level", "Có mạng", "Luôn sẵn level kế tiếp")],
+  [("assetbundle_parameter_v3", "đệm 10 level, 2 Daily, 3 nhóm", "Số gói tải trước")], [], ["Điều gì hiện ra khi hết level đã tải mà không có mạng."])
+
+f("cau-hinh-tu-xa", SYS, "Cấu hình từ xa và chia nhóm", "Gần như mọi con số trong game đều đổi được mà không cần cập nhật.",
+  "Lần mở đầu", "Chạy ngầm", ["tai-level", "tim-dong-ho"],
+  ["Bản cài mang theo bộ giá trị mặc định.", "Máy chủ có thể gửi giá trị khác cho từng nhóm người chơi."],
+  ["[G] Có hơn 300 mục cấu hình: quảng cáo, tim, sự kiện, vòng quay, thứ tự level.", "[P] Bằng chứng giá trị thật khác mặc định: file ghi 5 tim ở level thường, mình chơi không có tim. Nhóm mèo x2 mặc định tắt nhưng đang bật. Nhiệm vụ ngày ghi 2 kính nhưng chỉ thưởng 1.", "[P] Bằng chứng giá trị thật trùng mặc định: thứ tự level, 3 chìa mỗi level, vòng quay 6 lượt, Daily 3 tim.", "[I] Khi đọc review trái ngược nhau, nhiều khả năng cả hai đều đúng, chỉ khác nhóm."],
+  [("Mở game", "Hệ thống", "G", "Lấy cấu hình mới."), ("Không có mạng", "Hệ thống", "G", "Dùng giá trị mặc định."), ("Áp dụng", "Hệ thống", "G", "Tính năng đọc giá trị khi cần.")],
+  ["Đưa mọi con số cân bằng ra cấu hình ngay từ bản đầu.", "Mỗi tính năng có công tắc bật tắt và level mở."],
+  "Tên cấu hình có đánh số bản (v2, v3), giữ bản cũ cho ứng dụng cũ.",
+  [("Số mục", "Hơn 300", "G"), ("Tính năng có công tắc riêng", "Hầu hết", "G")],
+  [("Đổi quảng cáo cho một nhóm", ["Studio đổi giá trị", "Người chơi mở lại game"], "Studio", "Muốn thử nghiệm", "", "Nhóm đó thấy nhịp quảng cáo khác")],
+  [], [], ["Mình đang ở nhóm thử nghiệm nào."])
+
+f("luu-tien-do", SYS, "Lưu tiến độ và tài khoản", "Lưu trên máy. Đăng nhập có sẵn trong file nhưng đang tắt.",
+  "Level 1", "Chạy ngầm", ["vong-doi"],
+  ["Số level và phần thưởng được giữ khi tắt game.", "Tiến độ bên trong một level thì không."],
+  ["[P] Tắt hẳn game khi đang ở giữa level: mở lại vẫn đúng level, nhưng ô đếm về đầy như lúc mới vào.", "[P] Không thấy nút đăng nhập trong cài đặt.", "[G] Có sẵn đăng nhập Google, Apple, Facebook, mặc định tắt.", "[R] Một người mất tiến độ từ level 300 về 41. Vài người xin lưu đám mây."],
+  [("Xong level", "Hệ thống", "P", "Ghi tiến độ."), ("Tắt giữa level", "Người chơi", "P", "Mất phần đã tìm trong level."), ("Đổi máy", "Người chơi", "R", "Không mang theo được.")],
+  ["Lưu cả danh sách mèo đã tìm trong level đang chơi.", "Lưu đám mây từ bản đầu qua Google Play Games và Game Center."],
+  "Dữ liệu người chơi ghi sau mỗi level.",
+  [("Lưu giữa level", "Không", "P"), ("Đăng nhập", "Có trong file, mặc định tắt", "G")],
+  [("Mở lại sau khi tắt", ["Vào Home", "Bấm Level, đếm lại từ đầu"], "Người chơi", "Tắt giữa level", "", "Giữ số level, mất phần dở")],
+  [("signin_parameters", "tắt", "Đăng nhập ba kiểu")], [], ["Gỡ cài rồi cài lại có mất hết không."])
+
+f("thong-bao", SYS, "Thông báo", "Xin quyền ở lần mở thứ hai, không xin ngay lần đầu.",
+  "Lần mở thứ hai", "Hộp thoại của Android", ["khoi-dong"],
+  ["Lần đầu mở, người chơi vào thẳng level 1, không bị hỏi gì."],
+  ["[P] Hộp thoại xin gửi thông báo hiện ở lần mở thứ hai. Mình chọn không cho phép.", "[R] Tiếng meo làm âm báo được khen.", "[I] Lùi việc xin quyền tới khi người chơi đã quay lại là cách làm đúng."],
+  [("Mở lần hai", "Giao diện", "P", "Hộp thoại xin quyền."), ("Chọn", "Người chơi", "P", "Cho hoặc không, vẫn chơi bình thường.")],
+  ["Không xin quyền ở lần mở đầu.", "Dùng tiếng meo làm âm báo."],
+  "Xin quyền theo số lần mở. Âm báo riêng được bật.",
+  [("Lần xin quyền", "Lần mở thứ hai", "P"), ("Âm báo riêng", "Bật", "G")],
+  [("Xin quyền", ["Hiện hộp thoại", "Người chơi chọn"], "Hệ thống", "Mở lần hai", "Android 13 trở lên", "Gửi được hoặc không")],
+  [("notification_custom_sound_parameter", "1", "Âm báo riêng")], [], ["Nội dung và tần suất thông báo."])
