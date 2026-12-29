@@ -43,17 +43,17 @@ f("kinh-lup", CORE, "Kính lúp (gợi ý)", "Khoanh tròn đúng một con mèo
   [("Nút kính lúp", "Tròn xanh, góc dưới trái, kèm số lượt"), ("Vòng khoanh", "Vòng xanh lá quanh mèo")],
   ["Popup nào hiện khi hết kính, vì mình chưa dùng hết."], ("hint",))
 
-f("radar", CORE, "Đũa phép đổi bằng video", "Gần hết level thì hiện nút đũa phép ở góc dưới phải, đổi bằng một video.",
-  "Level 8 theo cấu hình, gặp thật ở level 10 và 16", "Tự hiện trong level", ["kinh-lup", "quang-cao-thuong"],
-  ["Khi còn vài con cuối, game mời xem video để được giúp tìm.", "Nút có viền xanh và biểu tượng phát video."],
-  ["[P] Ở level 10, 16, 18, 21 và 22, nút đũa phép hiện khi chỉ còn khoảng 1 đến 3 mèo. Viền xanh quanh nút là đồng hồ: hết viền thì nút tự biến mất.", "[G] Cấu hình có một trợ giúp tên radar: từ level 8, 70% số level, chạy 15 giây, hiện lúc còn 4 đến 6 mèo. Nhiều khả năng đây chính là nó.", "[I] Đặt đúng lúc người chơi bí nhất, nên là điểm xem video tự nguyện tốt nhất của game."],
-  [("Còn ít mèo", "Giao diện", "P", "Nút đũa phép trượt vào góc dưới phải."), ("Bấm", "Người chơi", "G", "Xem một video."), ("Nhận trợ giúp", "Giao diện", "G", "Hiệu lực 15 giây theo cấu hình.")],
-  ["Mời đúng lúc bí, không mời lúc đang vui.", "Cho nút tự biến mất nếu người chơi không cần."],
-  "Mỗi level tung xác suất một lần. Nếu trúng, khi số mèo còn lại rơi vào khoảng đã định thì nút hiện trong một thời gian rồi tự ẩn.",
-  [("Mở từ", "Level 8", "G"), ("Xác suất mỗi level", "70%", "G"), ("Hiện khi còn", "4 đến 6 mèo", "G"), ("Thời gian hiệu lực", "15 giây", "G")],
-  [("Nhận trợ giúp cuối level", ["Nút hiện", "Bấm và xem video", "Trợ giúp chạy 15 giây"], "Người chơi", "Còn ít mèo", "Level 8 trở lên, trúng xác suất", "Tìm nốt các con cuối")],
-  [("radar_hint_parameters", "bật, level 8, 70%, 15 giây", "Toàn bộ thiết lập của trợ giúp này")],
-  [("Nút đũa phép", "Tròn xanh lá, góc dưới phải")], ["Đũa phép làm gì sau khi xem video. Mình chưa bấm."], ("radar",))
+f("radar", CORE, "Đũa phép đổi bằng video", "Gần hết level thì hiện nút đũa phép. Xem quảng cáo xong, game tự tìm giúp 3 con mèo.",
+  "Level 8 theo cấu hình, gặp thật ở level 10", "Tự hiện trong level", ["kinh-lup", "quang-cao-thuong"],
+  ["Khi còn vài con cuối, game mời xem video. Xem xong, 3 con mèo tự bay về ô đếm, người chơi không phải chạm.", "Nút tròn xanh lá, có biểu tượng phát video, tự biến mất nếu không bấm."],
+  ["[P] Thử ở level 42: bấm nút khi còn 6 mèo. Về game, ô đếm tự chạy 6, 5, 4, 3 trong khoảng 3 giây. Kính lúp không bị trừ.", "[P] Lần thử đó phải xem 2 quảng cáo liền nhau mới nhận được trợ giúp.", "[P] Nút gặp ở level 10, 16, 18, 21, 22 và 42. Level 41 thì không có.", "[G] Cấu hình: từ level 8, 70% số level, hiện lúc còn 4 đến 6 mèo, nút tự biến mất sau 15 giây, giúp 3 mục tiêu mỗi lần.", "[I] Rất mạnh vì xóa đúng phần chán nhất: đi tìm vài con cuối. Hiện đúng lúc bí nên là điểm xem video tự nguyện tốt nhất của game."],
+  [("Còn ít mèo", "Giao diện", "P", "Nút đũa phép trượt vào góc dưới phải, viền xanh chạy lùi."), ("Bấm", "Người chơi", "P", "Xem quảng cáo tới hết rồi đóng."), ("Nhận trợ giúp", "Giao diện", "P", "3 mèo lần lượt sáng lên và bay về ô đếm."), ("Tìm nốt", "Người chơi", "P", "Tự tìm các con còn lại.")],
+  ["Mời đúng lúc bí, không mời lúc đang vui.", "Cho nút tự biến mất nếu người chơi không cần.", "Trợ giúp đổi bằng video nên mạnh hơn trợ giúp có sẵn: 3 mèo so với 1 của kính lúp.", "Chỉ bắt xem một quảng cáo cho mỗi lần giúp."],
+  "Mỗi level tung xác suất một lần. Nếu trúng, khi số mèo còn lại rơi vào khoảng đã định thì nút hiện trong 15 giây rồi tự ẩn. Xem xong video thì chọn 3 mục tiêu còn lại và cho tự thu.",
+  [("Mở từ", "Level 8", "G"), ("Xác suất mỗi level", "70%", "G"), ("Hiện khi còn", "4 đến 6 mèo", "G"), ("Nút tồn tại", "15 giây", "G"), ("Số mèo tìm giúp", "3", "P"), ("Số quảng cáo phải xem", "2 ở lần thử", "P")],
+  [("Nhận trợ giúp cuối level", ["Nút hiện", "Bấm và xem video", "Game tự tìm 3 mèo"], "Người chơi", "Còn ít mèo", "Level 8 trở lên, trúng xác suất", "Bớt 3 mèo phải tìm")],
+  [("radar_hint_parameters", "bật, level 8, 70%, ẩn sau 15 giây, 3 mục tiêu", "Toàn bộ thiết lập của trợ giúp này")],
+  [("Nút đũa phép", "Tròn xanh lá, góc dưới phải")], ["Có phải lần nào cũng 2 quảng cáo không. Mình mới thử một lần.", "Đũa phép có tìm giúp vật đặc biệt không. Lúc thử thì vật đã tìm hết."], ("radar", "dua-phep"))
 
 f("phan-hoi", CORE, "Phản hồi khi tìm thấy", "Mỗi con mèo tìm được là một màn ăn mừng nhỏ.",
   "Level 1, combo từ level 15", "Tự động", ["tim-meo"],
