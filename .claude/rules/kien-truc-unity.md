@@ -15,7 +15,11 @@ Assets/_Game
 ├── Extensions        Singleton, Pooling (GameUnit, PoolControl, SimplePool), UIManager (UICanvas, UIManager)
 ├── Resources/UI      Prefab canvas, tên trùng tên class
 ├── ScriptableObject  MapDataSO, RewardConfigSO, DailyConfigSO...
-└── Scripts           Manager, Map (Level, Item), Rule, Effect, UI, CameraController, MyNamespace, PlayerData
+├── Scenes            Game.unity, luôn mở: manager, camera, canvas
+├── Prefabs           Item (đồ phụ), Effect, UI
+├── Audio, Fonts, Materials, Shaders
+├── Editor, Tests     Công cụ dựng và kiểm tra level, test
+└── Scripts           Manager, Map (Level, Item), Rule, Data (class SO), Effect, UI, CameraController, MyNamespace, PlayerData
 ```
 
 - Vật cần tìm gọi là `Item`, `ItemType` là `Main`, `SideA`, `SideB`, `Key`. **Không đặt tên class hay biến theo con mèo**, vì sau này có thể đổi con khác.
@@ -38,29 +42,21 @@ Assets/_Game
 
 ### Chi tiết trong `UNITY_PLAN.md`
 
-Trước khi viết phần nào thì đọc mục đó trong plan, không cần đọc cả file. Tìm vị trí các mục bằng `grep -nE "^##+ " UNITY_PLAN.md`. Plan và file này khác nhau thì hỏi user.
+Trước khi viết phần nào thì đọc mục đó trong plan, không cần đọc cả file. Tìm vị trí các mục bằng `grep -nE "^##+ " UNITY_PLAN.md`. Plan và file này khác nhau thì hỏi user. Plan khác code thì xem code rồi sửa lại plan.
 
 | Khi làm | Đọc mục |
 |---|---|
-| Xem điều gì đã chốt, điều gì còn chờ | 1 |
-| Tạo thư mục, đặt file, asmdef | 4 |
-| Singleton; pool; `UIManager`, `UICanvas` | 5.1; 5.2; 5.3 |
-| Dựng scene `LevelX.unity` | 6.2 |
-| `MapDataSO` và các ScriptableObject khác | 6.3, 6.5 |
-| Luật sinh level | 6.4 |
-| `PlayerData`, lưu và đọc | 12 |
-| `GameManager`, chuyển trạng thái | 7 |
-| Tải và gỡ level: `LevelSlot`, `DataManager`, Addressables | 7, 13 |
-| `Level`, `Item` | 8.1 |
-| Vùng chạm, `InputManager` | 8.2, 8.6 |
-| `LevelManager`, khôi phục ván dở | 8.3, 8.4 |
-| `CameraController` | 8.5 |
-| Manager khác | 9 |
-| Canvas, popup | 10 |
-| Hiệu ứng khi tìm được vật | 11 |
-| Nhập tranh, công cụ Editor, bộ nhớ | 13 |
-| Viết test | 14 |
-| Bắt đầu một bước mới | 15 |
-| Lấy code từ Bridge-Race | 16 |
-| Thêm level, loại vật, popup, hiệu ứng, chế độ chơi | 17 |
-| Rủi ro, phần chưa kiểm | 18 |
+| Xem việc còn lại, điều chờ chốt | 1 |
+| Lớp nào lo việc gì, ai gọi ai | 2 |
+| Đặt file, asmdef, quy tắc ảnh | 3 |
+| Scene `LevelX.unity`, `MapDataSO`, luật sinh level, `Item` | 4 |
+| Vùng chạm, `InputManager`, `CameraController` | 5 |
+| Chuyển trạng thái, tải và gỡ level | 6 |
+| Canvas, popup, Night, chữ | 7 |
+| Hiệu ứng, pool | 8 |
+| Quà, kính lúp, quảng cáo, chỉnh con số | 9 |
+| `PlayerData`, lưu và đọc | 10 |
+| Addressables, nhập tranh, công cụ Editor | 11 |
+| Chỗ cố ý khác demo | 12 |
+| Thêm level, vật, popup, hiệu ứng, chế độ chơi | 13 |
+| Test | 14 |
