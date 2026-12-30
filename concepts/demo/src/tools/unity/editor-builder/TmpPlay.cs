@@ -191,4 +191,21 @@ public static class TmpPlay
         Set(26); yield return W(.6f); yield return Shot("h26"); Set(14); yield return W(.6f); yield return Shot("h14");
         S.level = 11; GameManager.Instance.PlayGame(); yield return W(.3f); yield return WaitState(GameState.Playing); Check(!LevelManager.Instance.Level.Items.Any(x => x.IsSpecial), "level 11 khong co con dac biet"); foreach (Item x in Left().Skip(1).ToList()) LevelManager.Instance.OnItemFound(x, true); yield return W(1f); yield return TapItem(Left()[0]); yield return W(5f); yield return Shot("v11"); yield return WaitState(GameState.OnMain); yield return W(.6f); Check(S.level == 12, "len 12");
     }
+
+    public static IEnumerator Home()
+    {
+        System.IO.Directory.CreateDirectory("Temp/Shots");
+        foreach (int n in new[] { 4, 9, 14, 19 })
+        {
+            Set(n); GameManager.Instance.GoHome(); yield return W(.8f);
+            Image im = GameObject.Find("CardRoot").transform.Find("Card").GetComponent<Image>(), bg = UnityEngine.Object.FindAnyObjectByType<CanvasHome>().transform.Find("Background").GetComponent<Image>(); Vector2 p = im.rectTransform.TransformPoint(new Vector2(0, 250));
+            yield return Tap(p); yield return W(.6f); yield return Shot("hd" + n); TalkBubble tb = UnityEngine.Object.FindAnyObjectByType<TalkBubble>(); Check(tb != null, "level " + n + " bam vao hinh thi noi, nen " + bg.sprite.name);
+            string day = bg.sprite.name; int count = UnityEngine.Object.FindObjectsByType<HomeAir>(FindObjectsSortMode.None).Length;
+            yield return Press("SettingsButton"); yield return W(.6f); S.isNightOn = true; ThemeManager.Instance.Refresh(); yield return null; Check(bg.sprite.name == day.Replace("Day", "Night"), "  Night doi ngay sang " + bg.sprite.name + ", vat bay " + count + "->" + UnityEngine.Object.FindObjectsByType<HomeAir>(FindObjectsSortMode.None).Length);
+            UIManager.Instance.CloseUI<CanvasSettings>(); yield return W(1.8f); yield return Shot("hn" + n); Check(UnityEngine.Object.FindAnyObjectByType<TalkBubble>() == null, "  bong bong tu an"); S.isNightOn = false;
+        }
+        for (int i = 0; i < 4; i++) { Tap4(); yield return W(.1f); } yield return W(.8f); RectTransform r = (RectTransform)GameObject.Find("CardRoot").transform; Check(Mathf.Abs(r.anchoredPosition.y - 558) < 1 && Mathf.Abs(r.localScale.x - 1) < .02f, "bam lien tuc van dung cho " + r.anchoredPosition.y);
+        yield return Press("PlayButton"); yield return WaitState(GameState.Playing); yield return W(.5f); GameManager.Instance.GoHome(); yield return W(1f); Check(GameObject.Find("CardRoot") != null, "vao choi roi ve Home");
+    }
+    static void Tap4() => GameObject.Find("CardRoot").transform.Find("Card").GetComponent<Button>().onClick.Invoke();
 }

@@ -7,4 +7,5 @@
 - Mèo thấy gần cả người, luôn thấy đầu, lẫn vào cảnh nhờ màu giống đồ vật. Các vùng chạm không chồng nhau.
 - Mèo và đồ phụ phải nằm, bám hoặc treo hợp lý, không lơ lửng. Đồ phụ luôn nằm trên mặt phẳng.
 - Mèo đi rồi thì nền vẫn bình thường, không lộ hốc trống.
+- **Nền Home** vẽ cùng style tranh level nhưng thoáng hơn nhiều: vài món lớn ở hai bên, sau lưng mèo để trống, chỉ một mèo chính. Công cụ: `concepts/demo/src/tools/home/`.
 - Công cụ thêm cảnh và mèo: `concepts/demo/src/tools/canh-moi/`.

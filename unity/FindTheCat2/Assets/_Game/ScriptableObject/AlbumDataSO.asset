@@ -16,21 +16,45 @@ MonoBehaviour:
   - name: Howdy Dealer
     story: He overpriced that lamp.
     sprite: {fileID: 21300000, guid: 813c4a43c4d811a438b9e4635d9fd982, type: 3}
+    halo: {fileID: 21300000, guid: 5977c6c3cb403674b81eafd895c556c6, type: 3}
+    talks:
+    - Howdy, partner!
+    - That lamp? Fifty bucks.
   - name: Rope Loaf
     story: Has never once untied a boat.
     sprite: {fileID: 21300000, guid: a55de0f99127f7b49a37011f72922ae2, type: 3}
+    halo: {fileID: 21300000, guid: 89c5d200ccc3b2040bed41f25df9a09e, type: 3}
+    talks:
+    - Do not ask.
+    - I meant to do this.
   - name: The Odd Sock
     story: Lost in the wash since Tuesday.
     sprite: {fileID: 21300000, guid: dfeb1cf1a5d9717429627ca4e77ab351, type: 3}
+    halo: {fileID: 21300000, guid: 55f29a5795ec1a14bb018848b93ce23a, type: 3}
+    talks:
+    - Seen my other half?
+    - I was warm once.
   - name: Solo Master
     story: Knows one chord. Plays it loud.
     sprite: {fileID: 21300000, guid: d9fa339be8677494a988aee0745b6a43, type: 3}
+    halo: {fileID: 21300000, guid: 57a812388b8f5484884dcb18638073d2, type: 3}
+    talks:
+    - One more song!
+    - This is my only chord.
   - name: Sir Stare
     story: He saw what you did.
     sprite: {fileID: 21300000, guid: 7c74f1219bb8e1e4ca13c57511bdf444, type: 3}
+    halo: {fileID: 21300000, guid: f99d2528cb309304c95ca3ae1dc0c2bb, type: 3}
+    talks:
+    - I saw that.
+    - Go on. I am watching.
   - name: Fresh Puff
     story: Tumble dried on high.
     sprite: {fileID: 21300000, guid: 2aba7e2e982e67740ae56cfee103e18c, type: 3}
+    halo: {fileID: 21300000, guid: 9233866bce9da164b833e2bbf4987da5, type: 3}
+    talks:
+    - Too fluffy to move.
+    - No touching the hair.
   maps:
   - name: Garage Sale
     thumb: {fileID: 21300000, guid: 74cb585205979b141b4232de63ce47f4, type: 3}

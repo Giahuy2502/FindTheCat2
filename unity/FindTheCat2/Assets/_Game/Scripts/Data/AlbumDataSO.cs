@@ -5,7 +5,15 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "AlbumDataSO", menuName = "Game/AlbumDataSO")]
 public class AlbumDataSO : ScriptableObject
 {
-    [Serializable] public struct Card { public string name; public string story; public Sprite sprite; }
+    [Serializable]
+    public struct Card
+    {
+        public string name;
+        public string story;
+        public Sprite sprite;
+        public Sprite halo;                                  // quang sang va bong, dat sau hinh o Home
+        public string[] talks;                               // cau noi khi bam vao o Home
+    }
     [Serializable] public struct Map { public string name; public Sprite thumb; }
 
     [SerializeField] private Card[] cards;

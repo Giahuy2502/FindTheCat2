@@ -109,4 +109,25 @@ public class AssetTest
         }
         Assert.AreEqual(specialData.Specials.Length, count);
     }
+
+    // moi nen Home co du ngay va dem, moi hinh giua Home co quang sang va cau noi
+    [Test]
+    public void HomeScene_HasDayNightAndTalk()
+    {
+        HomeSceneSO homeScene = AssetDatabase.LoadAssetAtPath<HomeSceneSO>("Assets/_Game/ScriptableObject/HomeSceneSO.asset");
+        AlbumDataSO album = AssetDatabase.LoadAssetAtPath<AlbumDataSO>("Assets/_Game/ScriptableObject/AlbumDataSO.asset");
+        Assert.IsNotEmpty(homeScene.Places);
+        foreach (HomeSceneSO.Place place in homeScene.Places)
+        {
+            Assert.IsNotNull(place.day, place.name);
+            Assert.IsNotNull(place.night, place.name);
+            Assert.IsNotEmpty(homeScene.GetAir(place.air).sprites, place.name);
+        }
+        Assert.IsNotEmpty(homeScene.GetAir(MyNamespace.HomeAirType.Glow).sprites);
+        for (int i = 0; i < album.CardCount; i++)
+        {
+            Assert.IsNotNull(album.GetCard(i).halo, album.GetCard(i).name);
+            Assert.IsNotEmpty(album.GetCard(i).talks, album.GetCard(i).name);
+        }
+    }
 }

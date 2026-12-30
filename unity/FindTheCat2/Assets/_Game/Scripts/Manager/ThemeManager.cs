@@ -14,5 +14,6 @@ public class ThemeManager : Singleton<ThemeManager>
     public void Refresh()
     {
         foreach (ThemeItem item in FindObjectsByType<ThemeItem>(FindObjectsInactive.Include, FindObjectsSortMode.None)) item.Apply();
+        foreach (HomeScenery scenery in FindObjectsByType<HomeScenery>(FindObjectsInactive.Include, FindObjectsSortMode.None)) scenery.Apply();
     }
 }

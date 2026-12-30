@@ -166,7 +166,9 @@ Level            component Level (object gốc duy nhất)
 - Chuỗi popup ở Home do `UIController.CoHomePopups()` chạy từng cái: hộp quà, mốc chìa khóa, tính năng mới. Popup không tự gọi popup sau.
 - **Hình album:** có sẵn hình đầu, xong mỗi 5 level nhận thêm một. Giữa Home là hình mới nhận nhất, bóng ở ô cuối trên dây là hình sắp nhận. Hỏi số hình đã có ở `RewardManager.CardCount`.
 - **Màn thắng** là ảnh trọn cảnh, không có vật nào, thêm sticker vật đặc biệt nếu level có. Level lật thì ảnh cũng lật.
-- **Night:** `ThemeSO` có hai bộ màu, `ThemeItem` gắn vào từng Image và Text để chọn vai trò màu. Chỉ đổi giao diện, không đụng tranh.
+- **Nền Home:** `HomeSceneSO` giữ danh sách nền, mỗi nền có tranh ngày, tranh đêm và thứ bay. Cứ `AlbumStep` level đổi một nền, hết thì quay lại nền đầu. `HomeScenery` chọn tranh, `HomeAir` là một con bướm, cánh hoa, bóng bay hay đom đóm.
+- **Bấm vào hình giữa Home** thì hình nhún, kêu và nói một câu (`TalkBubble`). Câu nói và quầng sáng quanh hình để trong `AlbumDataSO`.
+- **Night:** `ThemeSO` có hai bộ màu, `ThemeItem` gắn vào từng Image và Text để chọn vai trò màu. Home đổi hẳn sang tranh đêm. Không đụng tranh level.
 - **Không gian màu là Gamma**, để màu và độ trong giống trình duyệt.
 - **Chữ có viền** dùng shader `Mobile/Distance Field - 2 Pass`, vẽ hết viền rồi mới vẽ mặt chữ. Giữ `Face Dilate` bằng 0. Shader này chỉ hiện đủ trong canvas Overlay.
 - **Khoảng cách chữ** chỉnh một chỗ trong `Fonts/Lilita SDF`: `normalSpacingOffset` là 2, dấu cách rộng 27 (font gốc 17). Tạo lại font thì phải đặt lại hai số này.
@@ -234,6 +236,7 @@ Level            component Level (object gốc duy nhất)
 
 - Vật xuất nét gấp 3 lần cỡ trong cảnh. Hình trong cảnh và hình bật ra đều lấy từ một ảnh nguyên con.
 - Muốn biết con nào bị che thì so phần trong suốt của `c/` và `e/`, không so khung, vì nhiều con bị che mà khung vẫn nguyên.
+- Nền Home và quầng sáng xuất bằng `export_home.py`. Nền để `.jpg` cho nhẹ repo, vào game vẫn nén ASTC như ảnh khác.
 - Tắt mipmap và Read/Write. Điện thoại dùng ASTC 6x6 cho nền, 4x4 cho hình còn lại.
 
 ---
@@ -254,6 +257,7 @@ Level            component Level (object gốc duy nhất)
 | Tranh mới | Tạo thư mục `LevelX`, dựng scene, chạy *Kiem tra moi level*, thêm dòng trong `MapDataSO`, thêm tên và ảnh nhỏ vào `AlbumDataSO`, `ItemThumbSO`, thêm vật đặc biệt vào `SpecialDataSO` | Không |
 | Thêm vật vào level cũ | Thêm vào **cuối** `mainItems`, chạy *Kiem tra moi level*, thêm ảnh nhỏ vào `ItemThumbSO` | Không |
 | Đổi mèo sang con khác | Thay hình trong level, `AlbumDataSO`, `ItemThumbSO`, tiếng kêu trong `SoundDataSO`, chữ trong canvas | Không |
+| Nền Home mới | Kéo hai ảnh ngày và đêm (tỉ lệ 9:16) vào `Art/Home`, thêm dòng trong `HomeSceneSO` | Không |
 | Level có trò riêng | Class kế thừa `Level` trong `LevelX/Scripts`, gắn vào object gốc | Không |
 | Đồ phụ mới | Thêm `ItemType`, `PoolType`, prefab, cột số lượng trong `LevelEntry` | `LevelRule`, `FoundRule`, `Level.ToPoolType` |
 | Popup mới | Class kế thừa `UICanvas`, prefab trùng tên trong `Resources/UI`, tick `isPopup` | Không |

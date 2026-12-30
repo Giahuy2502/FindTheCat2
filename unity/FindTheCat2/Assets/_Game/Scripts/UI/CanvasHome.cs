@@ -7,9 +7,17 @@ using UnityEngine.UI;
 
 public class CanvasHome : UICanvas
 {
+    private const float HALO_PADDING = 24f;                  // phan du quanh hinh trong Halo_x.png, trung voi export_home.py
+    private const float TALK_GAP = 30f;
+
     [SerializeField] private AlbumDataSO albumDataSO;
+    [SerializeField] private HomeScenery scenery;
     [SerializeField] private HomePin[] pins;
+    [SerializeField] private RectTransform cardRect;         // nhun ca hinh lan quang sang
     [SerializeField] private Image cardImage;
+    [SerializeField] private Image haloImage;
+    [SerializeField] private Button cardButton;
+    [SerializeField] private TalkBubble talkBubble;
     [SerializeField] private TextMeshProUGUI cardNameText;
     [SerializeField] private Button playButton;
     [SerializeField] private Image playImage;
@@ -25,6 +33,11 @@ public class CanvasHome : UICanvas
     [SerializeField] private DockButton[] dockButtons;
     private Tween callTween;
     private Tween breathTween;
+    private Tween hopTween;
+    private AlbumDataSO.Card centerCard;
+    private Vector2 cardPos;
+    private float cardScale;
+    private int talkIndex;
 
     private GameManager GameManager => GameManager.Instance;
     private RewardManager RewardManager => RewardManager.Instance;
@@ -35,6 +48,8 @@ public class CanvasHome : UICanvas
     // noi nut voi ham
     private void Awake()
     {
+        cardPos = cardRect.anchoredPosition;
+        cardButton.onClick.AddListener(OnCardButton);
         playButton.onClick.AddListener(() => GameManager.PlayGame());
         albumButton.onClick.AddListener(() => UIManager.Open<CanvasAlbum>());
         settingsButton.onClick.AddListener(() => UIManager.Open<CanvasSettings>());
@@ -50,7 +65,7 @@ public class CanvasHome : UICanvas
     {
         callTween = DOTween.Sequence().SetLoops(-1).AppendInterval(1.8f)
             .Append(playButton.transform.DOScale(1.035f, 0.26f)).Append(playButton.transform.DOScale(0.99f, 0.26f)).Append(playButton.transform.DOScale(1f, 0.26f));
-        breathTween = cardImage.rectTransform.DOScale(new Vector3(1.015f, 0.985f, 1f), 1.5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
+        Breathe();
     }
 
     // dung chuyen dong khi an
@@ -58,7 +73,10 @@ public class CanvasHome : UICanvas
     {
         callTween?.Kill();
         breathTween?.Kill();
-        cardImage.rectTransform.localScale = Vector3.one;
+        hopTween?.Kill();
+        cardRect.localScale = Vector3.one;
+        cardRect.anchoredPosition = cardPos;
+        talkBubble.Hide();
     }
 
     // ve lai toan bo theo save
@@ -68,10 +86,12 @@ public class CanvasHome : UICanvas
         int step = RewardManager.RewardConfigSO.AlbumStep;
         int doneCount = (level - 1) % step;
         int owned = RewardManager.CardCount;                  // giua Home la hinh moi nhan nhat, bong o tam cuoi la hinh sap nhan
-        AlbumDataSO.Card card = albumDataSO.GetCard(owned - 1);
+        centerCard = albumDataSO.GetCard(owned - 1);
         Sprite nextCard = owned < albumDataSO.CardCount ? albumDataSO.GetCard(owned).sprite : null;
-        cardImage.sprite = card.sprite;
-        cardNameText.text = card.name;
+        scenery.OnInit((level - 1) / step);
+        cardImage.sprite = centerCard.sprite;
+        PlaceHalo();
+        cardNameText.text = centerCard.name;
 
         for (int i = 0; i < pins.Length; i++)
         {
@@ -99,6 +119,39 @@ public class CanvasHome : UICanvas
         {
             dock.OnInit(RewardManager.IsUnlocked(dock.Feature), RewardManager.RewardConfigSO.GetUnlockLevel(dock.Feature), GetBadge(dock.Feature));
         }
+    }
+
+    // hinh giua tho nhe
+    private void Breathe()
+    {
+        breathTween = cardRect.DOScale(new Vector3(1.015f, 0.985f, 1f), 1.5f).SetEase(Ease.InOutSine).SetLoops(-1, LoopType.Yoyo);
+    }
+
+    // hinh giu ti le va dung o day o, quang sang phai om dung co that cua hinh
+    private void PlaceHalo()
+    {
+        Vector2 size = centerCard.sprite.rect.size;
+        cardScale = Mathf.Min(cardRect.rect.width / size.x, cardRect.rect.height / size.y);
+        haloImage.sprite = centerCard.halo;
+        haloImage.rectTransform.sizeDelta = (size + Vector2.one * HALO_PADDING * 2f) * cardScale;
+        haloImage.rectTransform.anchoredPosition = Vector2.down * HALO_PADDING * cardScale;
+    }
+
+    // bam vao hinh giua thi no nhun, keu va noi 1 cau
+    private void OnCardButton()
+    {
+        breathTween?.Kill();
+        hopTween?.Kill();
+        cardRect.localScale = Vector3.one;
+        cardRect.anchoredPosition = cardPos;
+        float height = centerCard.sprite.rect.height * cardScale;
+        hopTween = DOTween.Sequence()
+            .Append(cardRect.DOScale(new Vector3(1.08f, 0.86f, 1f), 0.15f))
+            .Append(cardRect.DOScale(new Vector3(0.96f, 1.05f, 1f), 0.15f)).Join(cardRect.DOAnchorPosY(cardPos.y + height * 0.12f, 0.15f))
+            .Append(cardRect.DOScale(Vector3.one, 0.2f)).Join(cardRect.DOAnchorPosY(cardPos.y, 0.2f).SetEase(Ease.InQuad))
+            .OnComplete(Breathe);
+        SoundManager.Instance.PlayFx(FxID.Call, UnityEngine.Random.Range(0.9f, 1.2f));
+        if (centerCard.talks.Length > 0) talkBubble.Play(centerCard.talks[talkIndex++ % centerCard.talks.Length], cardPos.y + height + TALK_GAP);
     }
 
     // dau do tren nut: con viec de lam hom nay

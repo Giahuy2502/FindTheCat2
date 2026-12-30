@@ -22,7 +22,7 @@ public class ArtImporter : AssetPostprocessor
             foreach (string guid in AssetDatabase.FindAssets("t:Texture2D", new[] { ROOT.TrimEnd('/') }))
             {
                 string path = AssetDatabase.GUIDToAssetPath(guid);
-                if (!path.EndsWith(".png") || !(AssetImporter.GetAtPath(path) is TextureImporter importer)) continue;
+                if ((!path.EndsWith(".png") && !path.EndsWith(".jpg")) || !(AssetImporter.GetAtPath(path) is TextureImporter importer)) continue;
                 Apply(importer, path);
                 importer.SaveAndReimport();
             }
@@ -45,7 +45,7 @@ public class ArtImporter : AssetPostprocessor
     private static void Apply(TextureImporter importer, string assetPath)
     {
         bool isUI = assetPath.Contains("/Art/UI/");
-        bool isBackground = assetPath.EndsWith("Background.png");
+        bool isBackground = assetPath.EndsWith("Background.png") || assetPath.Contains("/Art/Home/Home_");
 
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);

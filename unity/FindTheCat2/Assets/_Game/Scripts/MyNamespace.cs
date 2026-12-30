@@ -6,6 +6,9 @@ namespace MyNamespace
 
     public enum FxID { Found, Collect, Combo, Call, Tap, Miss, Tick, Count, CountGo, Hint, Shutter, Jingle, Lose, Hop }
 
+    // thu bay trong nen Home
+    public enum HomeAirType { Fly, Leaf, Rise, Glow }
+
     public enum SoundID { None, Music }
 
     // so nam trong save (seenFeatures), chi them vao cuoi
@@ -18,7 +21,7 @@ namespace MyNamespace
     public enum ThemeRole
     {
         Card, Panel, Slot, Cell, CellOff, DotOff, PillCream, Tag, TabOff,
-        TextMain, TextSub, TextCount, TextDock, TextDockLock, Box, BoxDone, Dock, HomeBackground, Cover, HudBar, HudBarHard, HudBarDaily
+        TextMain, TextSub, TextCount, TextDock, TextDockLock, Box, BoxDone, Dock, HomeBackground /* het dung, giu cho cho thu tu */, Cover, HudBar, HudBarHard, HudBarDaily
     }
 
     public static class Variables

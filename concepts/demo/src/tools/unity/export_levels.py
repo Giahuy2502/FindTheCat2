@@ -45,6 +45,5 @@ def hue(src,deg,name):
 for s,d in [('balloon',150),('balloon',300),('butterfly',60),('butterfly',-90),('bubble',70),('bubble',160),('star',150),('star',280)]: hue(s,d,f'{s.title()}_{d%360}')
 B=G+'/Art/Album';os.makedirs(B,exist_ok=True)
 for i in range(6): Image.open(f'{A}cat{i}.png').convert('RGBA').save(f'{B}/Album_{i+1}.png')
-Image.open(A+'home.jpg').convert('RGB').save(G+'/Art/HomeBackground.png')
 os.makedirs(G+'/Fonts',exist_ok=True);open(G+'/Fonts/LilitaOne-Regular.ttf','wb').write(open(A+'LilitaOne-Regular.ttf','rb').read())
 print('xong',sum(len(s['cats']) for s in SC),'vat')
