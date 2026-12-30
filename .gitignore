@@ -1,1 +1,8 @@
 __pycache__/
+unity/FindTheCat2/Temp
+unity/FindTheCat2/UserSettings
+unity/FindTheCat2/Library
+unity/FindTheCat2/Logs
+*.csproj
+*.slnx
+unity/FindTheCat2/.vscode
