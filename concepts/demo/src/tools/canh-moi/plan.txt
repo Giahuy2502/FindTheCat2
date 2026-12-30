@@ -1,0 +1,243 @@
+# bakery
+leaf green tabby|sleep|955|150|62
+pink and cream striped|loafR|130|165|78
+orange tabby|sit|125|458|38
+terracotta orange|loafL|95|270|60
+golden crusty bread coloured with pale slash stripes|peek|480|345|44|370,340 440,345 503,340
+greyish brown tabby|loafL|865|250|74
+orange and white|hang|520|122|40
+copper brown|hang|1082|48|38
+pure white|sleep|955|303|60
+brick orange|loafL|1160|270|66
+dark brown tabby|sleep|1065|602|60
+calico|walkL|785|1035|80
+silver grey|sleep|942|876|58
+flour white|peek|1112|927|52|1030,898 1050,907 1080,925 1120,932 1165,918 1190,898
+cardboard brown|crouch|1130|1180|76|950,1180 1040,1157 1118,1188 1222,1160 1254,1140
+cream eggshell coloured|sleep|925|1135|62
+brown tabby|sleep|145|722|62
+blue grey|loafL|552|1040|78
+black and white|loafR|425|1200|76
+orange and white|crouch|202|1138|56|155,1128 200,1145 240,1128
+pale pink cream|sleep|85|1070|64
+pale dough cream|sleep|1022|668|64
+grey and white|peek|1190|592|44|1130,572 1155,585 1200,593 1250,580
+lilac grey|hang|722|58|38
+honey|drapeR|652|852|78
+terracotta tile orange|belly|757|1210|80
+solid black with yellow eyes|sit|600|1182|46
+# camp
+brown tabby|drapeR|245|47|70
+orange and cream striped|hang|270|238|40
+solid black|hang|555|108|38
+olive green tabby|sleep|350|258|62
+honey|loafR|440|236|66
+cream|loafL|110|345|76
+orange and white striped|loafL|560|378|80
+sunny yellow|loafL|402|590|72
+calico|peek|675|470|42|645,462 675,474 706,462
+orange red|crouch|885|500|66|790,485 850,502 920,492 980,467 1022,430
+brown and white|loafR|908|337|60
+blue grey|loafL|1187|122|58
+brown tabby|hang|1226|268|42
+grey|sleep|835|440|56
+dark green tabby|loafR|805|575|62
+orange|loafL|1172|566|70
+blue grey tabby|sleep|1040|805|66
+grey tabby|sitback|1180|832|46
+white|sleep|1060|992|66
+orange tabby|crouch|735|1176|64|662,1150 700,1172 750,1183 800,1171 830,1150
+grey and white|loafR|360|1118|72
+deep orange|loafL|840|1042|76
+wood brown tabby|sleep|725|932|60
+calico|belly|540|862|72
+cream|stretchL|690|872|76
+stone grey|loafL|85|1200|76
+pink cream|sleep|55|292|60
+# xmas
+grey|drapeR|385|80|66
+snow white|loafR|230|227|72
+orange and white|sit|607|408|36
+pine green tabby|hang|905|212|40
+white with grey patches|loafL|1012|280|72
+brown and white|loafR|1048|94|54
+cream|sleep|240|613|54
+pine cone brown|crouch|160|742|60|98,733 130,745 160,749 222,736
+reddish brown tabby|sleep|320|1000|72
+calico|drapeR|215|800|74
+snow white|sleep|397|792|66
+wood brown tabby|loafR|650|842|68
+blue grey|crouch|585|1012|62|512,992 560,1014 600,1018 660,998
+orange tabby|loafL|715|1073|76
+calico|sleep|1002|1032|72
+solid black|loafL|1170|703|60
+cream knitted white|hang|908|690|38
+brown tabby|sit|420|1080|46
+apple red orange|crouch|350|1168|60|276,1148 330,1171 380,1172 424,1152
+orange and white|walkR|335|655|74
+gingerbread brown|hang|1012|345|34
+grey and white|walkR|480|1235|84
+snow white|loafL|65|1102|66
+white and brown|loafR|1200|1137|66
+grey tabby|peek|728|923|44|680,916 730,931 775,916
+dark brown tabby|loafR|830|946|60
+silver grey|sleep|290|123|54
+# beach
+red and white striped|loafL|230|203|74
+orange|sleep|320|52|58
+terracotta red brown|loafL|535|103|60
+sunny yellow|sleep|680|85|52
+calico|drapeL|640|352|64
+light blue grey|crouch|722|416|60|668,406 700,418 740,418 773,404
+pale pink cream|crouch|82|313|54|45,308 82,321 118,308
+yellow and cream|loafL|955|395|72
+white and pink cream|sleep|1210|432|60
+honey|drapeL|175|562|66
+grey tabby|peek|222|728|44|168,720 222,736 274,720
+black and white|loafR|400|815|72
+brown tabby|loafL|455|920|72
+white|hang|235|985|42
+shell cream|crouch|600|1093|62|525,1077 680,1122 757,1080
+rope golden tan|sleep|825|1002|66
+coral orange|sleep|690|702|68
+brown tabby and white|peek|850|586|42|808,580 850,593 908,580
+sand coloured|loafL|1075|668|66
+grey and white|belly|1020|945|74
+golden wicker|drapeR|1165|745|70
+bright pink cream|sleep|1055|1150|62
+orange tabby|sit|55|1092|46
+ginger|walkL|700|1228|80
+dark brown|sit|628|946|44
+white and grey|hang|985|262|38
+solid black|sit|650|505|42
+# books
+leaf green tabby|hang|370|118|38
+brown leather|loafR|165|95|56
+purple grey|hang|672|112|38
+white and orange|drapeR|465|206|68
+cream|sleep|1015|302|70
+mustard yellow|loafL|1135|302|66
+reddish brown|sit|880|457|38
+mahogany brown tabby|sleep|702|410|56
+solid black|sleep|480|782|72
+sandy tan|hang|560|370|38
+calico|hang|160|512|36
+dark brown and black|loafR|100|805|68
+solid black|loafR|750|824|62
+chestnut red|loafL|825|975|80
+calico|drapeL|925|758|74
+teal grey|sleep|760|1040|74
+grey tabby|loafR|1185|1056|70
+orange tabby|crouch|625|1156|66|500,1105 560,1149 620,1160 690,1150 735,1105
+cardboard brown|crouch|215|1190|68|55,1118 148,1196 312,1194 358,1112
+grey and white|peek|885|1157|46|832,1144 1033,1187
+orange|sleep|365|946|62
+burgundy brown and cream|belly|405|1065|76
+calico|sleep|230|960|62
+white|sleep|398|1172|62
+black and white|sit|768|1232|46
+dark brown tabby|drapeL|265|166|66
+ginger|sleep|500|503|52
+# farm
+brown tabby|hang|75|118|42
+apple red orange|crouch|140|318|54|98,310 140,326 182,310
+red and white striped|loafR|290|450|78
+slate grey|loafL|500|165|70
+golden straw|sleep|745|213|58
+solid black|sit|770|402|38
+tractor green tabby|loafL|600|433|72
+brown|sit|738|448|40
+pumpkin orange|sleep|935|452|62
+wood brown|hang|1018|248|38
+silver grey|sleep|1130|113|58
+barn red|loafR|1180|308|62
+white|sit|1100|420|36
+straw yellow|sleep|1172|498|60
+corn yellow|crouch|365|738|62|300,741 435,722
+grey tabby|peek|322|906|42|268,890 322,916 372,890
+silver grey|sleep|163|809|54
+golden and dark brown|sleep|215|1020|58
+white|sit|330|974|40
+brown tabby|loafL|677|1099|58
+pumpkin orange tabby|loafL|655|880|64
+calico|crouch|465|1078|60|384,1048 440,1080 500,1081 550,1058
+golden straw|loafR|1075|815|70
+solid black|sit|1120|895|44
+autumn red orange|sleep|60|1120|64
+grey and white|drapeR|860|1156|70
+calico|walkL|965|602|66
+# green
+palm bark brown|hang|115|215|40
+pale pink and white|sleep|448|130|62
+lilac grey|hang|792|108|38
+leaf green tabby|sleep|1060|130|62
+honey|drapeR|95|358|66
+white|loafL|120|572|70
+cream lace|crouch|425|566|62|355,570 420,576 485,558
+brown tabby|sit|600|446|42
+terracotta|loafR|1065|563|56
+golden straw|sleep|1152|350|56
+cream and yellow|loafL|855|446|58
+white|sleep|590|480|60
+orange|sleep|612|562|54
+cream|stretchL|165|682|80
+stone grey|loafL|78|783|64
+orange and white koi patched|loafL|440|912|72
+stone grey tabby|loafR|225|1062|68
+rose pink cream|sleep|460|1032|60
+terracotta|crouch|648|1205|60|538,1180 732,1229 820,1180
+salmon tile orange|belly|905|1238|78
+chestnut brown|sleep|845|1093|62
+dark soil brown|peek|935|952|46|880,932 935,956 985,936
+dark soil brown|loafL|985|1022|78
+pink and white|peek|1160|909|44|1112,900 1165,915 1225,900
+white and lilac|crouch|1165|1152|62|1076,1128 1130,1154 1190,1155 1245,1130
+pink and white|hang|565|690|40
+black and white|sit|482|772|46
+# campx
+brick red tabby|sleep|98|64|46
+bark brown tabby|hang|437|130|34
+honey brown|sit|732|308|30
+straw yellow|sleep|296|490|48
+white|loafL|60|638|56
+straw cream|sleep|200|554|44
+charcoal black|sleep|280|928|46
+white and pale grey|loafR|1100|750|48
+salad green tabby|crouch|583|708|44|540,700 583,709 626,700
+cream with orange stripes|sleep|805|836|48
+bark brown tabby|hang|464|1012|32
+stone grey|sleep|487|1070|48
+honey|peek|345|987|32|308,980 345,991 384,980
+rope golden tan|sleep|935|1202|48
+foxglove pink|hang|1215|1035|34
+lavender purple grey|hang|60|1040|34
+blue grey|sleep|1078|356|42
+leaf green tabby|sleep|660|332|50
+# greenx
+golden yellow|sleep|320|203|44
+blossom pink|sleep|515|290|50
+leaf green tabby|sleep|768|228|48
+terracotta orange|loafL|830|320|46
+cream|sleep|455|470|46
+straw yellow and pink|sleep|312|386|46
+blue grey|sleep|280|680|46
+honey|sit|235|634|32
+dark leaf green tabby|sleep|722|418|48
+orchid pink and white|sleep|705|480|48
+solid black|hang|698|131|34
+dark hose green|sleep|1152|478|46
+pink and white|sleep|1215|186|44
+dark soil brown|crouch|957|715|44|912,705 957,717 1002,705
+bright yellow|loafR|850|762|50
+leaf green tabby|loafL|670|738|50
+terracotta orange|sleep|1140|722|42
+silver grey|sleep|640|856|44
+wicker tan|crouch|725|889|42|685,878 725,889 835,906
+salmon tile pink|loafL|580|955|58
+cactus green tabby|sleep|140|1022|46
+iris yellow|sleep|35|975|46
+lily pad green|sleep|203|994|44
+teal blue grey|sleep|400|1088|46
+lavender purple|hang|1222|545|34
+yellow and white|sleep|1205|672|44
+leaf green tabby|loafR|315|1182|50
