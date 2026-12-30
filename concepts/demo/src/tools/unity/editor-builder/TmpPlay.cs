@@ -168,4 +168,27 @@ public static class TmpPlay
         UIManager.Instance.Open<CanvasSettings>(); yield return W(.3f); UIManager.Instance.OnBackButton(); yield return null; Check(!UIManager.Instance.IsAnyPopupOpened(), "nut Back dong popup");
         yield return W(18f); yield return Shot("m14");
     }
+
+    static Item Sp() => LevelManager.Instance.Level.Items.First(x => x.IsSpecial);
+    public static IEnumerator Special()
+    {
+        Set(1);
+        for (int n = 1; n <= 10; n++)
+        {
+            S.level = n; S.playing = new PlayingSave(); GameManager.Instance.PlayGame(); yield return W(.3f); yield return WaitState(GameState.Playing); UIController.Instance.HideCoach(); Item it = Sp(); int left = LevelManager.Instance.Level.CountLeft(ItemType.Main);
+            Cam.LookAt(it.TouchCenter); yield return W(.6f); yield return Shot("s" + n); yield return Tap(Cam.WorldToScreen(it.TouchCenter)); if (n == 1) { yield return W(.12f); yield return Shot("m0"); }
+            Check(it.IsFound && Up<CanvasSpecial>() && !GameManager.Instance.IsPlaying, "level " + n + " bam trung, mo man rieng"); yield return W(1.8f); yield return Shot("m" + n); yield return Tap(new Vector2(540, 300)); yield return W(.6f);
+            Check(!Up<CanvasSpecial>() && GameManager.Instance.IsPlaying && LevelManager.Instance.Level.CountLeft(ItemType.Main) == left - 1, "  dong lai, con " + (left - 1));
+        }
+        Check(S.specials.Count == 10, "luu 10 con: " + S.specials.Count);
+        GameManager.Instance.GoHome(); yield return W(.5f);
+    }
+    public static IEnumerator Flow()
+    {
+        Set(5); yield return W(.5f); yield return Shot("h5"); GameManager.Instance.PlayGame(); yield return W(.3f); yield return WaitState(GameState.Playing); foreach (Item x in Left().Where(x => !x.IsSpecial).ToList()) LevelManager.Instance.OnItemFound(x, true); yield return W(1.2f);
+        yield return TapItem(Sp()); yield return W(5.3f); yield return Shot("v1"); yield return W(1.9f); yield return Shot("v2"); yield return W(3f); yield return Shot("na"); Check(Up<CanvasNewAlbum>(), "level 5 nhan hinh album"); yield return Press("ClaimButton"); yield return WaitState(GameState.OnMain); yield return W(2.5f); yield return Shot("h6"); Check(S.level == 6 && RewardManager.Instance.CardCount == 2, "level 6 co 2 hinh");
+        yield return Press("AlbumButton"); yield return W(.6f); yield return Shot("a0"); yield return Press("Memes"); yield return W(.4f); yield return Shot("a1"); yield return Press("All cats"); yield return W(.4f); yield return Shot("a2"); UIManager.Instance.CloseUI<CanvasAlbum>();
+        Set(26); yield return W(.6f); yield return Shot("h26"); Set(14); yield return W(.6f); yield return Shot("h14");
+        S.level = 11; GameManager.Instance.PlayGame(); yield return W(.3f); yield return WaitState(GameState.Playing); Check(!LevelManager.Instance.Level.Items.Any(x => x.IsSpecial), "level 11 khong co con dac biet"); foreach (Item x in Left().Skip(1).ToList()) LevelManager.Instance.OnItemFound(x, true); yield return W(1f); yield return TapItem(Left()[0]); yield return W(5f); yield return Shot("v11"); yield return WaitState(GameState.OnMain); yield return W(.6f); Check(S.level == 12, "len 12");
+    }
 }

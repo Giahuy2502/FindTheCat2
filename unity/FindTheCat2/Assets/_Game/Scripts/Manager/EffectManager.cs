@@ -38,6 +38,9 @@ public class EffectManager : Singleton<EffectManager>
     // huy cac viec hen gio con sot cua man cu
     public void Despawn() => DOTween.Kill(TWEEN_ID);
 
+    // vat dac biet co man rieng, chi tinh vao chuoi
+    public void CountFound() => foundCount++;
+
     // toan bo hieu ung khi tim duoc 1 vat. isQuiet: dua phep tim ho thi khong khen
     public void PlayFound(Item item, bool isLast, bool isQuiet)
     {

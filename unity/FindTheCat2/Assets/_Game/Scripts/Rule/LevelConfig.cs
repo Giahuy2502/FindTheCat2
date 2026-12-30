@@ -9,6 +9,7 @@ public class LevelConfig
     public int mapId;         // so cua thu muc LevelX chua tranh
     public bool isFlip;
     public bool isHard;
+    public bool isSpecial;                     // level co vat dac biet dat san trong scene
     public DateTime date;                      // chi dung cho Daily
     public MyNamespace.DailyMode dailyMode;
     public List<int> itemIds = new List<int>();
@@ -33,4 +34,6 @@ public class LevelEntry
     public int sideBCount;
     public bool isHard;
     public bool isFlip;
+    public bool isSpecial;     // bat vat dac biet cua tranh
+    public int[] hideIds;      // vat chinh nhuong cho cho vat dac biet
 }

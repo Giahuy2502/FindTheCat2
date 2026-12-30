@@ -6,6 +6,7 @@ using MyNamespace;
 public static class FoundRule
 {
     private const int TYPE_STEP = 1000;
+    public const int SPECIAL_ID = 900;                   // vat dac biet la vat chinh so 900, nen dem va goi y chay nhu vat thuong
 
     // ghep loai va so thu tu thanh 1 id de luu
     public static int ToId(ItemType type, int index) => (int)type * TYPE_STEP + index;

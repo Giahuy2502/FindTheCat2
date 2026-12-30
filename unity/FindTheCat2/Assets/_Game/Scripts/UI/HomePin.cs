@@ -10,7 +10,7 @@ public class HomePin : MonoBehaviour
 
     [SerializeField] private RectTransform rect;
     [SerializeField] private Image frame;
-    [SerializeField] private Image picture;                  // anh canh da choi, phu kin o
+    [SerializeField] private Image picture;                  // tron canh da choi
     [SerializeField] private Image card;                     // bong hinh album o tam cuoi
     [SerializeField] private Image paper;
     [SerializeField] private TextMeshProUGUI numberText;
@@ -26,13 +26,14 @@ public class HomePin : MonoBehaviour
         baseAngle = rect.localEulerAngles.z;
     }
 
-    // picture co thi la level da xong, card co thi la hinh album sap nhan
-    public void OnInit(int level, Sprite pictureSprite, Sprite cardSprite, bool isCurrent, bool isNew)
+    // picture co thi la level da xong (level lat thi anh cung lat), card co thi la hinh album sap nhan
+    public void OnInit(int level, Sprite pictureSprite, Sprite cardSprite, bool isFlip, bool isCurrent, bool isNew)
     {
         frame.sprite = isCurrent ? currentFrame : normalFrame;
         paper.color = isCurrent ? new Color32(255, 230, 168, 255) : new Color32(236, 220, 189, 255);
         picture.gameObject.SetActive(pictureSprite != null);
         picture.sprite = pictureSprite;
+        picture.rectTransform.localScale = new Vector3(isFlip ? -1f : 1f, 1f, 1f);
         card.gameObject.SetActive(cardSprite != null);
         card.sprite = cardSprite;
         card.color = SHADOW;

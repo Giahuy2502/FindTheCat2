@@ -19,60 +19,80 @@ MonoBehaviour:
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 10000000
   - mapId: 2
     itemIds: 
     sideACount: 0
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 18000000
   - mapId: 3
     itemIds: 
     sideACount: 0
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 
   - mapId: 4
     itemIds: 
     sideACount: 6
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 15000000
   - mapId: 5
     itemIds: 
     sideACount: 10
     sideBCount: 0
     isHard: 1
     isFlip: 0
+    isSpecial: 1
+    hideIds: 15000000
   - mapId: 6
     itemIds: 
     sideACount: 6
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 
   - mapId: 7
     itemIds: 
     sideACount: 0
     sideBCount: 8
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 
   - mapId: 8
     itemIds: 
     sideACount: 8
     sideBCount: 0
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 0f000000
   - mapId: 9
     itemIds: 
     sideACount: 0
     sideBCount: 8
     isHard: 0
     isFlip: 0
+    isSpecial: 1
+    hideIds: 16000000
   - mapId: 10
     itemIds: 
     sideACount: 6
     sideBCount: 6
     isHard: 1
     isFlip: 0
+    isSpecial: 1
+    hideIds: 05000000
   loopMaps: 0100000003000000020000000400000005000000060000000700000008000000090000000a000000
   mapInfos:
   - mapId: 1

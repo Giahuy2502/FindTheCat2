@@ -96,10 +96,16 @@ public class LevelManager : Singleton<LevelManager>
         DataManager.PlayerData.SetDirty();
 
         int left = level.CountLeft();
-        EffectManager.PlayFound(item, left == 0, isQuiet);
+        bool isShow = item.IsSpecial && !isQuiet;            // dua phep tim ho thi bay nhu vat thuong
+        if (isShow)
+        {
+            EffectManager.CountFound();
+            UIController.ShowSpecial(item, () => TutorialManager.OnAction(TutorialAction.Found));
+        }
+        else EffectManager.PlayFound(item, left == 0, isQuiet);
         UIController.UpdateCount(item.Type, level.CountLeft(item.Type));
         HelpManager.OnItemFound(left);
-        TutorialManager.OnAction(TutorialAction.Found);
+        if (!isShow) TutorialManager.OnAction(TutorialAction.Found);
         if (left == 0) OnWin();
     }
 

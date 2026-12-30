@@ -89,4 +89,24 @@ public class AssetTest
         Assert.IsNull(UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline);
         Assert.IsNull(QualitySettings.renderPipeline);
     }
+
+    // level nao bat vat dac biet thi phai co ten, cau chu va anh nho cho album
+    [Test]
+    public void SpecialLevels_HaveData()
+    {
+        MapDataSO mapData = AssetDatabase.LoadAssetAtPath<MapDataSO>("Assets/_Game/ScriptableObject/MapDataSO.asset");
+        SpecialDataSO specialData = AssetDatabase.LoadAssetAtPath<SpecialDataSO>("Assets/_Game/ScriptableObject/SpecialDataSO.asset");
+        int count = 0;
+        for (int level = 1; level <= 60; level++)
+        {
+            LevelConfig config = mapData.GetNormal(level);
+            if (!config.isSpecial) continue;
+            SpecialDataSO.Special special = specialData.Get(config.mapId);
+            Assert.IsNotNull(special.thumb, "level " + level);
+            Assert.IsNotEmpty(special.name);
+            Assert.IsNotEmpty(special.topText);
+            count++;
+        }
+        Assert.AreEqual(specialData.Specials.Length, count);
+    }
 }

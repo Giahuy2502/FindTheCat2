@@ -10,12 +10,15 @@ public class Level : MonoBehaviour
     [SerializeField] private SpriteRenderer background;
     [SerializeField] private List<Item> mainItems;           // thu tu la id trong save: chi them vao cuoi
     [SerializeField] private List<Transform> spots;          // diem tren mat phang de dat do phu, chi them vao cuoi
+    [SerializeField] private Item specialItem;               // de trong neu tranh chua co
+    [SerializeField] private Sprite specialPicture;          // hinh lon cua vat dac biet, da co vien trang
     private readonly List<Item> items = new List<Item>();
     private readonly List<HitArea> areas = new List<HitArea>();
     private readonly List<bool> founds = new List<bool>();
 
     public IReadOnlyList<Item> Items => items;
     public Sprite Background => background.sprite;
+    public Sprite SpecialPicture => specialPicture;
     public LevelConfig Config { get; private set; }
 
     // scene vua tai xong thi tu an, nho vay tai truoc level ke tiep ma khong lo ra
@@ -33,6 +36,9 @@ public class Level : MonoBehaviour
             mainItems[id].gameObject.SetActive(true);
             Add(mainItems[id], FoundRule.ToId(ItemType.Main, id));
         }
+        bool isSpecial = config.isSpecial && specialItem != null;
+        if (specialItem != null) specialItem.gameObject.SetActive(isSpecial);
+        if (isSpecial) Add(specialItem, FoundRule.SPECIAL_ID);
         foreach (SpotItem spot in config.spotItems)
         {
             Item item = SimplePool.Spawn<Item>(ToPoolType(spot.type), Vector3.zero, Quaternion.identity);

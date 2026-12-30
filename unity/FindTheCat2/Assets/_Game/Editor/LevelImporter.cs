@@ -14,8 +14,9 @@ using UnityEngine.U2D;
 // Dung scene LevelX tu level_import.json. Scene da co thi khong dung vao, vi co the da chinh tay
 public static class LevelImporter
 {
-    [Serializable] private class MapFile { public int mapId; public string mapName; public ItemInfo[] items; public SpotInfo[] spots; }
+    [Serializable] private class MapFile { public int mapId; public string mapName; public ItemInfo[] items; public SpotInfo[] spots; public SpecialInfo special; }
     [Serializable] private struct ItemInfo { public float x, y, touchX, touchY, radius; public bool isCut; public float popX, popY; }
+    [Serializable] private struct SpecialInfo { public float x, y, radius; }
     [Serializable] private struct SpotInfo { public float x, y; }
 
     public const string LEVEL_ROOT = "Assets/_Game/Levels/";
@@ -57,6 +58,45 @@ public static class LevelImporter
         if (!EditorUtility.DisplayDialog("Dung lai Level" + mapId, "Moi chinh sua tay trong scene nay se mat.", "Dung lai", "Thoi")) return;
         Build(mapId);
         SetAddress(mapId);
+    }
+
+    // them vat dac biet vao cac scene chua co, khong dung toi vat khac
+    [MenuItem("Game/Level/Them vat dac biet con thieu")]
+    public static void AddMissingSpecials()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+        foreach (int mapId in GetMapIds())
+        {
+            if (!File.Exists(GetScenePath(mapId))) continue;
+            string folder = LEVEL_ROOT + "Level" + mapId + "/";
+            Scene scene = EditorSceneManager.OpenScene(GetScenePath(mapId));
+            Level level = scene.GetRootGameObjects()[0].GetComponent<Level>();
+            if (new SerializedObject(level).FindProperty("specialItem").objectReferenceValue != null) continue;
+            MapFile map = JsonUtility.FromJson<MapFile>(File.ReadAllText(folder + "level_import.json"));
+            if (!AddSpecial(level, level.transform.Find("Root"), folder, map.special)) continue;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+    }
+
+    // dat vat dac biet, tranh khong co hinh Special.png thi bo qua
+    private static bool AddSpecial(Level level, Transform root, string folder, SpecialInfo info)
+    {
+        if (!File.Exists(folder + "Textures/Special.png")) return false;
+        Item item = AddChild(root, "Special", new Vector2(info.x, info.y)).gameObject.AddComponent<Item>();
+        SpriteRenderer renderer = AddChild(item.transform, "Visual", Vector2.zero).gameObject.AddComponent<SpriteRenderer>();
+        renderer.sprite = LoadSprite(folder + "Textures/Special.png");
+        renderer.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(NORMAL_MATERIAL);
+        renderer.sortingOrder = 100;
+        SerializedObject data = new SerializedObject(item);
+        data.FindProperty("spriteRenderer").objectReferenceValue = renderer;
+        data.FindProperty("touchRadius").floatValue = info.radius;
+        data.ApplyModifiedPropertiesWithoutUndo();
+        SerializedObject levelData = new SerializedObject(level);
+        levelData.FindProperty("specialItem").objectReferenceValue = item;
+        levelData.FindProperty("specialPicture").objectReferenceValue = LoadSprite(folder + "Textures/Special_Pop.png");
+        levelData.ApplyModifiedPropertiesWithoutUndo();
+        return true;
     }
 
     // tao scene chi co 1 object goc la Level
@@ -106,6 +146,7 @@ public static class LevelImporter
         SetArray(levelData.FindProperty("mainItems"), items);
         SetArray(levelData.FindProperty("spots"), spots);
         levelData.ApplyModifiedPropertiesWithoutUndo();
+        AddSpecial(level, root, folder, map.special);
         EditorSceneManager.SaveScene(scene, GetScenePath(mapId));
         BuildAtlas(folder, mapId);
     }

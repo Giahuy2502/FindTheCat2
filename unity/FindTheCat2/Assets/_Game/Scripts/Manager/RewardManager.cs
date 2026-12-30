@@ -7,6 +7,7 @@ public class RewardManager : Singleton<RewardManager>
 {
     [SerializeField] private RewardConfigSO rewardConfigSO;
     [SerializeField] private DailyConfigSO dailyConfigSO;
+    [SerializeField] private AlbumDataSO albumDataSO;
 
     private PlayerData PlayerData => DataManager.Instance.PlayerData;
     private PlayerSaveData Save => PlayerData.Save;
@@ -14,8 +15,8 @@ public class RewardManager : Singleton<RewardManager>
     public RewardConfigSO RewardConfigSO => rewardConfigSO;
     public bool IsFirstDailyWin { get; private set; }
     public int DailyWinHint => dailyConfigSO.FirstWinHint;
-    // so hinh album da co
-    public int CardCount => (Save.level - 1) / rewardConfigSO.AlbumStep;
+    // so hinh album da co: co san hinh dau, sau do moi AlbumStep level them 1 hinh
+    public int CardCount => Mathf.Min((Save.level - 1) / rewardConfigSO.AlbumStep + 1, albumDataSO.CardCount);
 
     // doi ngay thanh chuoi de luu va so sanh
     public static string ToKey(DateTime date) => date.ToString(Variables.DATE_FORMAT);
@@ -32,12 +33,24 @@ public class RewardManager : Singleton<RewardManager>
         return true;
     }
 
+    // thang level nay thi nhan hinh album thu may, -1 la khong co
+    public int GetCardOnWin(int level)
+    {
+        int index = level / rewardConfigSO.AlbumStep;
+        return level % rewardConfigSO.AlbumStep == 0 && index < albumDataSO.CardCount ? index : -1;
+    }
+
     // ghi vat vua tim vao album, nhiem vu va so chia khoa
     public void OnItemFound(Item item, LevelConfig config)
     {
         if (item.Type == ItemType.Key) Save.key++;
         if (item.Type != ItemType.Main) return;
         GetTask().item++;
+        if (item.IsSpecial)
+        {
+            if (!Save.specials.Contains(config.mapId)) Save.specials.Add(config.mapId);
+            return;
+        }
         MapItems map = Save.collection.Find(info => info.mapId == config.mapId);
         if (map == null)
         {
@@ -69,7 +82,7 @@ public class RewardManager : Singleton<RewardManager>
         Save.level = Mathf.Max(Save.level, config.level + 1);
         Save.giftBar++;
         Save.playing = new PlayingSave();
-        if (config.level % rewardConfigSO.AlbumStep == 0) Save.isNewAlbum = true;
+        if (GetCardOnWin(config.level) >= 0) Save.isNewAlbum = true;
     }
 
     // choi lai tu dau: tra lai chia khoa nhat trong lan choi do, hint da dung thi khong tra

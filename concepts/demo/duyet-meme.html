@@ -1,0 +1,36 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Duyệt mèo meme</title>
+<style>
+@font-face{font-family:Lilita;src:url(assets/LilitaOne-Regular.ttf)}
+*{box-sizing:border-box}body{margin:0;background:#f6ecd9;color:#2f211b;font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding-bottom:110px}
+main{max-width:1180px;margin:auto;padding:24px 18px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:34px 0 4px}p{margin:0 0 14px;color:#6b5242}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}.g.s{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.c{background:#fffdf7;border:2px solid #dcc9a6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.c.ok{border-color:#35a93a;box-shadow:0 0 0 3px #35a93a55}.c.re{border-color:#e08a1a;box-shadow:0 0 0 3px #e08a1a55}.c.no{opacity:.55}
+.m{position:relative;height:330px;flex:none;background:radial-gradient(circle at 50% 48%,#8d6a45,#2b2033 75%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 8px}
+.m b{font:400 29px/1 Lilita;color:#fff;-webkit-text-stroke:7px #000;paint-order:stroke fill;text-transform:uppercase;text-align:center}
+.m img{max-width:88%;height:calc(100% - 86px);object-fit:contain;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 6px #0007)}
+.i{padding:12px 12px 14px;display:grid;gap:9px}.i strong{font-size:17px}.b{display:flex;gap:6px}button{font:600 14px "Segoe UI",sans-serif;min-height:40px;border-radius:9px;border:2px solid #cdb78f;background:#fff;color:#2f211b;cursor:pointer;flex:1}
+button:hover{background:#fbf1dc}button:focus-visible,input:focus-visible{outline:3px solid #4b74e0;outline-offset:1px}button.on.ok{background:#35a93a;border-color:#2a8a2e;color:#fff}button.on.re{background:#e08a1a;border-color:#b96e0e;color:#fff}button.on.no{background:#7d7168;border-color:#645a52;color:#fff}
+input{width:100%;font:15px "Segoe UI",sans-serif;padding:8px 10px;border:1.5px solid #dcc9a6;border-radius:9px;background:#fff;color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#2f211b;color:#fff;padding:12px 18px;display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap}.bar button{flex:none;padding:0 18px;background:#ffc23d;border-color:#ffc23d}
+.st .c{cursor:pointer}.st .c.pick{border-color:#4b74e0;box-shadow:0 0 0 4px #4b74e066}.st .m{height:270px}
+</style></head><body><main>
+<h1>Duyệt mèo meme</h1><p>Chọn kiểu vẽ trước, rồi duyệt từng con. Trang tự lưu lựa chọn. Xong thì nhắn mình là đã duyệt.</p>
+<h2>1. Chọn kiểu vẽ</h2><p>Cùng một ý, vẽ theo ba kiểu. Bấm vào kiểu bạn thích.</p><div class="g s st" id="st"></div>
+<h2>2. Duyệt từng con</h2><p>Tất cả đang vẽ theo kiểu giống mèo thật. Câu chữ sửa được ngay trong ô.</p><div class="g" id="g"></div>
+</main><div class="bar"><span id="sum"></span><button id="cp">Chép kết quả</button></div>
+<script>
+const D='assets/meme/',M=[['r_couch2','Mệt sau giờ làm','Me after','one email'],['r_oops','Đẩy cốc','Gravity?','Still works'],['r_salad','Chê đĩa rau','I ordered','the fish'],['r_scream','Nghe chữ tắm','Who said','bath?'],['r_huh','Nghiêng đầu khó hiểu','Excuse me','what'],['r_box','Hộp quá nhỏ','Perfect fit','No notes'],['r_laptop','Email công sở','Per my','last email'],['r_loaf','Đơ như ổ bánh mì','Loading','1%'],['r_blanket','Cuốn chăn','Today is','cancelled'],['r_zen','Ngồi thiền','I am calm','I am calm']];
+const T=[['Hiện tại','oops','Dễ thương, hiền'],['Hoạt hình lố','duyet/c_oops','Cùng nét game, mặt lố'],['Giống mèo thật','duyet/r_oops','Đúng chất meme nhất, lệch nét với cảnh']];
+const K='duyetmeme';let S={style:null,v:{},n:{},t:{}};try{S=Object.assign(S,JSON.parse(localStorage[K]||'{}'))}catch(e){}
+const $=i=>document.getElementById(i),L={ok:'Duyệt',re:'Vẽ lại',no:'Bỏ'},esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+function save(){localStorage[K]=JSON.stringify(S);const c=k=>M.filter(m=>S.v[m[0]]===k).length;$('sum').textContent=`Kiểu: ${S.style==null?'chưa chọn':T[S.style][0]}. Duyệt ${c('ok')}, vẽ lại ${c('re')}, bỏ ${c('no')}, còn ${M.length-c('ok')-c('re')-c('no')} con`}
+$('st').innerHTML=T.map((t,i)=>`<div class="c" tabindex="0" role="button" data-i="${i}"><div class="m"><b>Gravity?</b><img src="${D+t[1]}.webp" alt=""><b>Still works</b></div><div class="i"><strong>${i+1}. ${t[0]}</strong>${t[2]}</div></div>`).join('');
+const pick=()=>document.querySelectorAll('#st .c').forEach((e,i)=>{e.classList.toggle('pick',S.style===i);e.setAttribute('aria-pressed',S.style===i)});
+document.querySelectorAll('#st .c').forEach((e,i)=>{e.onclick=()=>{S.style=i;pick();save()};e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();e.click()}}});
+$('g').innerHTML=M.map(([f,n,a,b],i)=>{const t=S.t[f]||[a,b];return `<div class="c" id="c${i}"><div class="m"><b>${esc(t[0])}</b><img src="${D}duyet/${f}.webp" alt="${n}"><b>${esc(t[1])}</b></div><div class="i"><strong>${i+1}. ${n}</strong><input value="${esc(t[0])}" aria-label="Chữ trên" data-t="0"><input value="${esc(t[1])}" aria-label="Chữ dưới" data-t="1"><div class="b">${Object.keys(L).map(k=>`<button class="${k}" data-k="${k}">${L[k]}</button>`).join('')}</div><input placeholder="Ghi chú, ví dụ: mặt lố hơn" value="${esc(S.n[f]||'')}" aria-label="Ghi chú" data-n></div></div>`}).join('');
+M.forEach(([f],i)=>{const c=$('c'+i),up=()=>{c.className='c '+(S.v[f]||'');c.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===S.v[f]))};up();
+ c.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.v[f]=S.v[f]===b.dataset.k?undefined:b.dataset.k;up();save()});
+ c.querySelectorAll('[data-t]').forEach(q=>q.oninput=()=>{const v=[...c.querySelectorAll('[data-t]')].map(x=>x.value);S.t[f]=v;c.querySelectorAll('.m b').forEach((e,j)=>e.textContent=v[j]);save()});c.querySelector('[data-n]').oninput=e=>{S.n[f]=e.target.value;save()}});
+$('cp').onclick=async()=>{const t=`Kiểu vẽ: ${S.style==null?'chưa chọn':T[S.style][0]}\n`+M.map(([f,n,a,b],i)=>`${i+1}. ${n}: ${L[S.v[f]]||'chưa duyệt'} | "${(S.t[f]||[a,b]).join(' / ')}"${S.n[f]?' | '+S.n[f]:''}`).join('\n');try{await navigator.clipboard.writeText(t);$('cp').textContent='Đã chép'}catch(e){prompt('Chép đoạn này',t)}setTimeout(()=>$('cp').textContent='Chép kết quả',1500)};
+pick();save();
+</script></body></html>

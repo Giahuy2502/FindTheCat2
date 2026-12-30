@@ -17,6 +17,7 @@ public class Item : GameUnit
     public int Id { get; private set; }
     public ItemType Type => FoundRule.ToType(Id);
     public bool IsFound { get; private set; }
+    public bool IsSpecial => Id == FoundRule.SPECIAL_ID;
     public Sprite PopSprite => popSprite != null ? popSprite : spriteRenderer.sprite;
 
     // cho hinh bat ra xuat hien, theo toa do the gioi

@@ -59,9 +59,9 @@ em{position:absolute;right:-7px;top:-7px;min-width:25px;height:25px;padding:0 6p
 .say{display:flex;flex-direction:column;align-items:center;font-size:36px;line-height:1;color:#fff;white-space:nowrap}.say b{font-weight:400;-webkit-text-stroke:.3em var(--k,#2f211b);paint-order:stroke fill;filter:drop-shadow(0 3px 0 #0004)}.say img{width:64px;height:64px;object-fit:contain;margin-bottom:2px}
 .flash{border-radius:50%;background:radial-gradient(circle,#fff,#fff9 40%,#fff0 70%)}
 /* group photo */
-#party{position:absolute;inset:0;z-index:14;overflow:hidden;cursor:pointer;display:grid;place-items:center}#party .pola{width:88cqw;animation:dropin .5s cubic-bezier(.2,1.4,.5,1)}@keyframes dropin{from{transform:translateY(-90cqh) rotate(9deg)}}#party .shot{aspect-ratio:1}#party .shot img{position:absolute;height:auto;animation:hop .42s cubic-bezier(.2,1.7,.5,1) backwards;filter:drop-shadow(0 2px 2px #0005)}@keyframes hop{from{transform:translateY(140%) scale(.5);opacity:0}}
-.stamp{position:absolute;right:10px;bottom:12px;width:82px;height:82px;border-radius:50%;border:4px double #d0453a;color:#d0453a;display:grid;place-items:center;font-size:20px;line-height:.95;transform:rotate(14deg);animation:stamp .3s 2.1s backwards}@keyframes stamp{from{transform:scale(2.6) rotate(30deg);opacity:0}}
-.snapf{position:absolute;inset:0;background:#fff;opacity:0;animation:snapf .55s 1.65s}@keyframes snapf{0%{opacity:0}12%{opacity:.95}}
+#party{position:absolute;inset:0;z-index:14;overflow:hidden;cursor:pointer;display:grid;place-items:center}#party .pola{width:88cqw;animation:dropin .5s cubic-bezier(.2,1.4,.5,1)}@keyframes dropin{from{transform:translateY(-90cqh) rotate(9deg)}}#party .shot{aspect-ratio:1}
+.stamp{position:absolute;right:10px;bottom:12px;width:82px;height:82px;border-radius:50%;border:4px double #d0453a;color:#d0453a;display:grid;place-items:center;font-size:20px;line-height:.95;transform:rotate(14deg);animation:stamp .3s 1.2s backwards}@keyframes stamp{from{transform:scale(2.6) rotate(30deg);opacity:0}}
+.snapf{position:absolute;inset:0;background:#fff;opacity:0;animation:snapf .55s .75s}@keyframes snapf{0%{opacity:0}12%{opacity:.95}}
 /* full-screen rewards */
 .full{position:absolute;inset:0;background:#120c18e6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;text-align:center;overflow:hidden;cursor:pointer}.full .glow{position:absolute;left:50%;top:45%;width:150cqw;height:150cqw;margin:-75cqw;background:radial-gradient(#ffcf7a70,#0000 62%)}.full>*{position:relative}.full h2{font-weight:400;font-size:38px;margin:0 0 5cqh}.full .big{height:min(56cqw,290px);max-width:76cqw;object-fit:contain;animation:come .55s cubic-bezier(.2,1.5,.5,1)}.full .rib{margin-top:4px;min-width:56cqw}.full .btn{min-width:62cqw}.full .pola{width:70cqw;max-width:350px;animation:dropin .6s cubic-bezier(.2,1.4,.5,1)}.dev .shot{aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(#ffe9b5,#f0b777)}.dev .shot img{width:88%;height:88%;object-fit:contain;animation:dev 1.5s .5s backwards}@keyframes dev{from{filter:brightness(0) opacity(.25) blur(5px)}}
 /* popups: wooden board with ribbon title */
@@ -82,10 +82,10 @@ em{position:absolute;right:-7px;top:-7px;min-width:25px;height:25px;padding:0 6p
 .side button em{right:3px;top:-5px}
 .wheel{margin-top:38px}.card .x{background:var(--coral);box-shadow:inset 0 0 0 3px #ffd6cc,0 3px 0 #0003}.grid.ph>div{background:#fffdf7;border:0;border-radius:4px;padding:7px 6px 9px;box-shadow:0 0 0 2px #d9c6a4,0 4px 6px #5a2c1033}.grid.ph>div>div{background:radial-gradient(#ffe9b5,#f0b777);margin-bottom:6px}.grid.ph>.no>div{background:#e6d6b8}.grid.ph>div:nth-child(odd){transform:rotate(-1.5deg)}.grid.ph>div:nth-child(even){transform:rotate(1.5deg)}
 #splash{background:#f7d7ad}
-.snap .pg{width:230%;height:230%;object-fit:cover;filter:none!important}.snap>div{place-content:center}#party .shot .pg{position:absolute;inset:-18%;width:136%;height:136%;filter:saturate(.8) brightness(1.08);animation:none}.p3{gap:4px;padding:0 7px 0 6px}.p3 .ob{min-width:0;padding:0 9px 0 42px;font-size:21px}.p3 .ob img{width:44px;height:44px;margin-top:-23px;left:-4px}
+.snap .pg{width:100%;height:100%;object-fit:cover;filter:none!important}.snap .pg.f{transform:scaleX(-1)}.snap>div{place-content:center}#party .shot .pg{position:absolute;inset:0;width:100%;height:100%;filter:none;animation:none}#party .shot .pg.f{transform:scaleX(-1)}.p3{gap:4px;padding:0 7px 0 6px}.p3 .ob{min-width:0;padding:0 9px 0 42px;font-size:21px}.p3 .ob img{width:44px;height:44px;margin-top:-23px;left:-4px}
 .full .btn{width:72cqw}
 .day #hf{display:none}.day .panel{right:72px}
-#party .shot img:not(.pg){aspect-ratio:1;object-fit:contain;object-position:50% 100%}.small>div{overflow:hidden}.small img{object-fit:contain}
+.small>div{overflow:hidden}.small img{object-fit:contain}
 /* same popup redrawn after a tap: no entrance animation */
 #modal.still,#modal.still .card,#modal.still .rib,#modal.still .paper{animation:none}
 
@@ -101,6 +101,19 @@ body:has(.dark){background:#1d2036}.dark{--cream:#34345a;--bar:#2b2b4d}.dark #ho
 .dark .dock small{color:#f4ecff}.dark .dock .lock small{color:#b3abd6}.dark .gft i{background:#23233f;border-color:#8a84b8}.dark .gft i.on{background:var(--gold)}
 .dark .tag{background:#34345a;color:#f4ecff}.dark .panel,.dark .kc{background:#34345a}.dark .panel{box-shadow:inset 0 0 0 4px #5a5a94,0 4px 0 #0003}.dark .ob{background:linear-gradient(#23233f,#45457a);color:#fff}.dark .kc{color:#fff}.dark .ob .n svg{color:#7be07f}
 .alb{position:relative}.alb>[inert]{visibility:hidden}.lst{position:absolute;inset:0;overflow:auto;scrollbar-width:none}.lst::-webkit-scrollbar{display:none}.lst h3:first-child{margin-top:2px}
+
+/* meme cats */
+.mt{filter:drop-shadow(1.3px 0 0 #3c1f11) drop-shadow(-1.3px 0 0 #3c1f11) drop-shadow(0 1.3px 0 #3c1f11) drop-shadow(0 -1.3px 0 #3c1f11) drop-shadow(0 3px 2px #0005)}
+.mm{position:absolute;inset:0;z-index:16;display:grid;place-content:center;place-items:center;gap:20px;background:#140c1ecc;animation:mmin .3s;cursor:pointer;padding-bottom:4cqh}@keyframes mmin{from{opacity:0}}
+.mm .glow{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#ffd76a88,#0000 58%)}
+.mm img,.stk{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 6px #0006)}
+.mm img{position:relative;z-index:1}
+.mm .ln{position:relative;z-index:2;font-weight:400;font-size:13cqw;line-height:1;color:#fff;-webkit-text-stroke:.24em #000;paint-order:stroke fill;text-transform:uppercase;text-align:center;animation:mmpop .35s .62s cubic-bezier(.2,1.7,.5,1) backwards}.mm .b2{animation-delay:1.15s}
+.mm small{position:relative;font-size:19px;color:#ffe9b5;animation:mmin .3s 1.5s backwards}@keyframes mmpop{from{transform:scale(0)}}
+.mm.go{background:#0000;transition:background .35s}.mm.go .ln,.mm.go small,.mm.go .glow{opacity:0;transition:opacity .15s}
+.stk{position:absolute;left:-2px;bottom:4px;width:30%;max-height:34%;object-fit:contain;object-position:0 100%;transform:rotate(-7deg);animation:stick .32s 1s cubic-bezier(.2,1.6,.5,1) backwards}@keyframes stick{from{transform:rotate(16deg) scale(2.4);opacity:0}}
+.tabs button{font-size:17px;padding:0 2px}.grid.me small{display:block;font-size:12px;color:#8b6b4c;line-height:1.1;margin-top:1px}.grid.me>div>div{display:grid;place-items:center;aspect-ratio:1;overflow:hidden}.grid.me>div>div img{width:88%;height:88%}
+.lst .grid.me{padding:5px 5px 8px}
 </style></head><body>
 <div id="game">
  <section id="home" hidden></section>
@@ -122,8 +135,19 @@ const CFG={startHints:4,barFirst:3,barNext:5,barGift:2,comboStep:10,nudgeMs:1600
 // every cat of a scene is on show from the start (n:99), only level 1 leaves out the hardest six
 // new things, one per level: 2 wheel, 3 daily, 4 bowls, 5 hard level, 6 keys, 7 fish toys, 8 wand, 9 tasks, 10 bowls and toys together
 // f mirrored | a bowls | b toys
-const LEVELS=[{s:0,ids:[13,12,14,15,16,18,19,9,6,10,22,0,1,2,4,7,17,20,21,25]},{s:2,n:99},{s:1,n:99},{s:3,n:99,a:6},{s:4,n:99,a:10,hard:1},
- {s:5,n:99,a:6},{s:6,n:99,b:8},{s:7,n:99,a:8},{s:8,n:99,b:8},{s:9,n:99,a:6,b:6,hard:1}];
+// one meme cat per level. box = place in the scene, rep = cats that sat there before
+const MEME=[{f:'01-couch',name:'Couch Boss',top:'Me after',bot:'one email',box:[1040,655,112,115],rep:[16]},
+ {f:'02-oops',name:'Gravity Tester',top:'Gravity?',bot:'Still works',box:[735,838,118,99],rep:[24]},
+ {f:'03-salad',name:'Salad Critic',top:'I ordered',bot:'the fish',box:[862,1018,76,113],rep:[]},
+ {f:'04-loaf',name:'Rising Loaf',top:'Loading',bot:'1%',box:[970,605,106,67],rep:[21]},
+ {f:'05-blanket',name:'Burrito Mode',top:'Today is',bot:'cancelled',box:[808,926,89,125],rep:[21]},
+ {f:'06-box',name:'Box Inspector',top:'Perfect fit',bot:'No notes',box:[662,1130,108,110],rep:[]},
+ {f:'07-bath',name:'Bath Alarm',top:'Who said',bot:'bath?',box:[552,1108,50,127],rep:[]},
+ {f:'08-laptop',name:'Office Cat',top:'Per my',bot:'last email',box:[672,944,115,107],rep:[15]},
+ {f:'09-what',name:'Confused Cat',top:'Excuse me',bot:'what',box:[1027,711,78,110],rep:[22]},
+ {f:'10-zen',name:'Zen Master',top:'I am calm',bot:'I am calm',box:[78,459,83,120],rep:[5]}];
+const LEVELS=[{s:0,m:0,ids:[13,12,14,15,16,18,19,9,6,10,22,0,1,2,4,7,17,20,21,25]},{s:2,n:99,m:1},{s:1,n:99,m:2},{s:3,n:99,a:6,m:3},{s:4,n:99,a:10,hard:1,m:4},
+ {s:5,n:99,a:6,m:5},{s:6,n:99,b:8,m:6},{s:7,n:99,a:8,m:7},{s:8,n:99,b:8,m:8},{s:9,n:99,a:6,b:6,hard:1,m:9}];
 const W=1254,PRIZE=[['Howdy Dealer','He overpriced that lamp.'],['Rope Loaf','Has never once untied a boat.'],['The Odd Sock','Lost in the wash since Tuesday.'],['Solo Master','Knows one chord. Plays it loud.'],['Sir Stare','He saw what you did.'],['Fresh Puff','Tumble dried on high.']];
 const $=i=>document.getElementById(i),A=n=>`assets/${n}`,im=(n,c='')=>`<img src="${A(n)}" class="${c}" alt="">`;
 const P={back:'<path d="M15 5l-7 7 7 7"/>',gear:'<circle cx="12" cy="12" r="3.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',plus:'<path d="M5 12h14M12 5v14"/>',minus:'<path d="M5 12h14"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ok:'<path d="M5 13l5 5 9-11"/>',book:'<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',wheel:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>',heart:'<path stroke-width="2" d="M12 20C4 14 3 10 4 7c2-4 7-3 8 0 1-3 6-4 8 0 1 3 0 7-8 13z"/>',play:'<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
@@ -132,7 +156,7 @@ P.gear='<path fill="currentColor" fill-rule="evenodd" stroke-width="1.200" d="M1
 const rib=(t,c='')=>`<div class="rib ${c}"><b>${t}</b></div>`;
 const ic=n=>`<svg viewBox="0 0 24 24">${P[n]}</svg>`;
 /* ---------- save ---------- */
-const KEY='catfinder2',fresh=()=>({lvl:1,hints:CFG.startHints,bar:0,barN:0,cur:null,seen:{},cats:{},days:{},spin:{},keys:0,tier:0,job:{},set:{sound:true,music:true,dark:false}});
+const KEY='catfinder2',fresh=()=>({lvl:1,hints:CFG.startHints,bar:0,barN:0,cur:null,seen:{},cats:{},memes:{},days:{},spin:{},keys:0,tier:0,job:{},set:{sound:true,music:true,dark:false}});
 let S=fresh();try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 {const q=+new URLSearchParams(location.search).get('lvl');if(q>0){S.lvl=q;S.cur=null;S.seen.tut=1;history.replaceState(0,'',location.pathname)}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -173,12 +197,14 @@ const group=()=>Math.floor((S.lvl-1)/5),barGoal=()=>S.barN?CFG.barNext:CFG.barFi
 const lv=n=>LEVELS[n-1]||{s:(n*3)%SC.length,f:Math.floor(n/3)%2,n:99,a:n%5?n%2?6:0:6,b:n%5?n%2?0:8:6,hard:n%5===0};
 const tierAt=i=>CFG.tiers[i]||[CFG.tiers.at(-1)[0]+(i-CFG.tiers.length+1)*CFG.tierMore[0],CFG.tierMore[1]];
 function spinDay(){if(S.spin.d!==D())S.spin={d:D(),left:CFG.spins,v:[...CFG.wheel]};return S.spin}
-function home(o={}){stop();$('game').classList.toggle('dark',!!S.set.dark);G=null;$('play').hidden=true;$('party').hidden=true;$('home').hidden=false;const g=group(),done=(S.lvl-1)%5,all=g>=PRIZE.length,L=lv(S.lvl),goal=barGoal(),sp=spinDay();
- const pin=i=>{const n=S.lvl-done-1+i,sc=lv(n).s,ok=i<=done;return `<div class="snap ${ok?'':i===done+1?'cur':'no'} ${o.up&&i===done?'new':''}" style="--r:${[-5,3,-2,5,-3][i-1]}deg;--y:${[0,9,13,9,0][i-1]}px"><div>${ok?im(`bg${sc}.jpg`,'pg'):i===5?im(`cat${all?5:g}.png`):n}</div></div>`},
+// you own the first cat from the start, then earn one more every 5 levels. The big cat is the newest one, the last photo hides the next
+const owned=()=>Math.min(group()+1,PRIZE.length);
+function home(o={}){stop();$('game').classList.toggle('dark',!!S.set.dark);G=null;$('play').hidden=true;$('party').hidden=true;$('home').hidden=false;const g=group(),done=(S.lvl-1)%5,all=owned()>=PRIZE.length,L=lv(S.lvl),goal=barGoal(),sp=spinDay();
+ const pin=i=>{const n=S.lvl-done-1+i,sc=lv(n).s,ok=i<=done;return `<div class="snap ${ok?'':i===done+1?'cur':'no'} ${o.up&&i===done?'new':''}" style="--r:${[-5,3,-2,5,-3][i-1]}deg;--y:${[0,9,13,9,0][i-1]}px"><div>${ok?im(`bg${sc}.jpg`,lv(n).f?'pg f':'pg'):i===5&&!all?im(`cat${owned()}.png`):n}</div></div>`},
  dock=(id,k,img,t,b)=>{const ok=unlocked(k);return `<button id="${id}" class="${ok?'':'lock'}">${im(img)}<small>${ok?t:'Level '+CFG.unlock[k]}</small>${ok&&b?`<em>${b}</em>`:''}</button>`};
  $('home').innerHTML=`<div class="top"><button class="rd" id="ha" aria-label="Album">${ic('book')}${S.newCat?'<em>!</em>':''}</button><div class="gft" title="Finish levels to open the gift">${im('gift.png')}${Array.from({length:goal},(_,i)=>`<i class="${i<S.bar?'on':''} ${o.up&&i===S.bar-1?'new':''}"></i>`).join('')}</div><button class="rd" id="hs" aria-label="Settings">${ic('gear')}</button></div>
  <div class="line"><svg viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 4Q200 46 400 4"/></svg>${[1,2,3,4,5].map(pin).join('')}</div>
- <div id="cat">${im(`cat${all?5:g}.png`)}</div><div class="tag">${all?'All collected':PRIZE[g][0]}</div>
+ <div id="cat">${im(`cat${owned()-1}.png`)}</div><div class="tag">${PRIZE[owned()-1][0]}</div>
  <button id="start" class="btn ${L.hard?'pu':''}">${L.hard?'Hard Level':'Level'} ${S.lvl}</button>
  <div class="dock">${dock('hw','wheel','ic-wheel.png','Wheel',sp.left===CFG.spins?'1':'')}${dock('hd','daily','ic-daily.png','Daily',S.days[D()]?'':'!')}${dock('hk','keys','key.png','Keys','')}${dock('ht','tasks','p-clip.png','Tasks',jobsDone()&&!S.job.got?'!':'')}</div>`;
  ahead(S.lvl);on('start',()=>swap(()=>play(S.lvl)));on('hs',settings);on('ha',()=>album(0));
@@ -192,13 +218,14 @@ function settings(){const r=(k,i,t)=>`<div><button class="rd ${S.set[k]?'':'off'
  if(G&&!G.over)on('ra',()=>{if(!G.found.length)return restart();modal(`<h2>Restart?</h2><p>The ${G.found.length} you found will hide again.</p><button class="btn wide" id="ry">Restart level</button><button class="btn co wide" id="rn">Keep playing</button>`);on('ry',restart);on('rn',()=>{onX=null;closeM()})});
  if(G)on('gh',()=>{onX=null;closeM();swap(home)});
  document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.set[b.dataset.s]=!S.set[b.dataset.s];save();$('game').classList.toggle('dark',S.set.dark);music();b.classList.toggle('off',!S.set[b.dataset.s]);b.setAttribute('aria-pressed',!!S.set[b.dataset.s])});
- on('sk',()=>{onX=null;closeM();swap(()=>{S.cur=null;if(S.lvl%5===0)S.newCat=1;S.lvl++;S.seen.tut=1;save();home()})});on('rs',()=>{const t=S.set;S=fresh();S.set=t;save();onX=null;closeM();swap(()=>play(1))})}
+ on('sk',()=>{onX=null;closeM();swap(()=>{S.cur=null;if(S.lvl%5===0&&S.lvl/5<PRIZE.length)S.newCat=1;S.lvl++;S.seen.tut=1;save();home()})});on('rs',()=>{const t=S.set;S=fresh();S.set=t;save();onX=null;closeM();swap(()=>play(1))})}
 // same level from zero: keys picked up in this try go back, used hints stay used
 function restart(){const g=G;onX=null;closeM();swap(()=>{if(g.day)return playDaily(g.d,g.mode);S.keys=Math.max(0,S.keys-g.T.filter(t=>t.k==='k'&&g.found.includes(t.id)).length);S.cur=null;play(g.n)})}
-function album(t){S.newCat=0;save();const n=group();let h=`<div class="grid ph"${t?' inert':''}>${PRIZE.map((p,i)=>`<div class="${i<n?'':'no'}"><div>${im(`cat${i}.png`)}</div>${i<n?p[0]:`Level ${i*5+5}`}</div>`).join('')}</div>`;
+function album(t){S.newCat=0;save();const n=owned();let h=`<div class="grid ph"${t?' inert':''}>${PRIZE.map((p,i)=>`<div class="${i<n?'':'no'}"><div>${im(`cat${i}.png`)}</div>${i<n?p[0]:`Level ${i*5}`}</div>`).join('')}</div>`;
  // the photo grid always sets the size, so both tabs share one popup size
- if(t)h+=`<div class="lst">${SC.map((s,k)=>`<h3>${s.name} <span>${s.cats.filter((_,i)=>S.cats[k+'-'+i]).length} / ${s.cats.length}</span></h3><div class="grid small">${s.cats.map((c,i)=>`<div class="${S.cats[k+'-'+i]?'':'no'}">${(S.cats[k+'-'+i]?im(`e/${k}-${i}.webp`):'?')}</div>`).join('')}</div>`).join('')}</div>`;
- modal(`<h2>Album</h2><div class="tabs"><button class="${t?'':'on'}" id="a0">Collection</button><button class="${t?'on':''}" id="a1">Cats you found</button></div><div class="alb">${h}</div>`,{close:()=>home(),c:'pu'});on('a0',()=>album(0));on('a1',()=>album(1))}
+ if(t===2)h+=`<div class="lst"><div class="grid ph me">${MEME.map((m,i)=>{const ok=S.memes[i];return `<div class="${ok?'':'no'}"><div>${im(`meme/${m.f}.webp`)}</div>${ok?`${m.name}<small>${m.top} ${m.bot}</small>`:`Level ${i+1}`}</div>`}).join('')}</div></div>`;
+ if(t===1)h+=`<div class="lst">${SC.map((s,k)=>`<h3>${s.name} <span>${s.cats.filter((_,i)=>S.cats[k+'-'+i]).length} / ${s.cats.length}</span></h3><div class="grid small">${s.cats.map((c,i)=>`<div class="${S.cats[k+'-'+i]?'':'no'}">${(S.cats[k+'-'+i]?im(`e/${k}-${i}.webp`):'?')}</div>`).join('')}</div>`).join('')}</div>`;
+ modal(`<h2>Album</h2><div class="tabs">${['Stars','Memes','All cats'].map((n,i)=>`<button class="${[0,2,1][i]===t?'on':''}" id="a${[0,2,1][i]}">${n}</button>`).join('')}</div><div class="alb">${h}</div>`,{close:()=>home(),c:'pu'});on('a0',()=>album(0));on('a1',()=>album(1));on('a2',()=>album(2))}
 function daily(sel=new Date().getDate(),mode='Easy'){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),last=new Date(y,m+1,0).getDate(),off=new Date(y,m,1).getDay(),key=d=>`${y}-${m+1}-${d}`,won=Array.from({length:last},(_,i)=>S.days[key(i+1)]).filter(Boolean).length;
  modal(`<h2>Daily Challenge</h2><p>${n.toLocaleString('en',{month:'long'})} · ${won} / ${last} won</p><div class="cal">${[...'SMTWTFS'].map(c=>`<span>${c}</span>`).join('')}${'<i></i>'.repeat(off)}${Array.from({length:last},(_,i)=>`<button data-d="${i+1}" ${i+1>n.getDate()?'disabled':''} class="${S.days[key(i+1)]?'won':''} ${i+1===sel?'sel':''}">${i+1}</button>`).join('')}</div>
  <div class="tabs">${Object.keys(CFG.daily).map(k=>`<button data-m="${k}" class="${k===mode?'on':''}">${k}</button>`).join('')}</div><p>${CFG.daily[mode].cats} cats, ${CFG.daily[mode].sec/60} minutes, 3 hearts</p><button class="btn wide" id="ds">Start</button>`,{close:()=>home(),c:'bl'});
@@ -214,13 +241,14 @@ let G=null,s=1,x=0,y=0,raf=0;const view=$('view'),world=$('world'),TOP=52;
 const rng=n=>()=>(n=(n*16807)%2147483647)/2147483647;
 function pick(n,len,seed){const r=rng(seed*7919+13),a=Array.from({length:len},(_,i)=>i);for(let i=0;i<40;i++)r();for(let i=len-1;i;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
 const IT={a:['bowl',60,52,48,34],b:['toy',68,50,56,32],k:['key',56,41,44,23]};
-function build(sc,flip,ids,spots){const T=[],c=SC[sc],px=v=>flip?W-v:v;ids.forEach(i=>{const [cx,cy,r,l,t,w,h,...e]=c.cats[i];T.push({id:'c'+i,k:'c',i,e,x:px(cx),y:cy,r,l,t,w,h,src:A(`c/${sc}-${i}.webp`),fly:A(`e/${sc}-${i}.webp`)})});
+function build(sc,flip,ids,spots,m){const T=[],c=SC[sc],px=v=>flip?W-v:v;ids.forEach(i=>{const [cx,cy,r,l,t,w,h,...e]=c.cats[i];T.push({id:'c'+i,k:'c',i,e,x:px(cx),y:cy,r,l,t,w,h,src:A(`c/${sc}-${i}.webp`),fly:A(`e/${sc}-${i}.webp`)})});
+ if(m!=null){const b=MEME[m].box,f=A(`meme/${MEME[m].f}.webp`);T.push({id:'m',k:'c',m,e:b,x:px(b[0]+b[2]/2),y:b[1]+b[3]/2,r:Math.max(b[2],b[3])/2,l:b[0],t:b[1],w:b[2],h:b[3],src:f,fly:f})}
  // a spot is the point of a flat surface the thing stands on; IT = file, size with shadow, size of the thing itself
  spots.forEach(([k,i])=>{const [cx,by]=c.spots[i],[f,w,h,iw,ih]=IT[k],l=cx-w/2,t=by-ih-6;T.push({id:k+i,k,x:px(cx),y:by-ih/2,r:28,l,t,w,h,e:[l+6,t+6,iw,ih],src:A(f+'-flat.webp'),fly:A(f+'-pop.webp')})});return T}
 function start(o){stop();$('game').classList.toggle('dark',!!S.set.dark);G=o;$('home').hidden=true;$('play').hidden=false;$('party').hidden=true;$('dim').style.opacity=0;$('wand').hidden=true;$('coach').hidden=true;$('fx').innerHTML='';
  $('play').className=(o.hard?'hard ':'')+(o.day?'day bw':'');$('flip').className=o.flip?'f':'';$('over').innerHTML='';
  $('flip').innerHTML=`<img class="bg" src="${A(`bg${o.sc}.jpg`)}" alt="">`;
- o.T.forEach(t=>{if(t.fly){t.pre=new Image();t.pre.src=t.fly}const e=document.createElement('img');e.className='t';e.alt='';e.src=t.src;e.style.cssText=`left:${t.l}px;top:${t.t}px;width:${t.w}px;height:${t.h}px`;t.el=e;if(o.found.includes(t.id)){if(o.day)e.classList.add('got');else e.hidden=true}$('flip').append(e)});
+ o.T.forEach(t=>{if(t.fly){t.pre=new Image();t.pre.src=t.fly}const e=document.createElement('img');e.className=t.m==null?'t':'t mt';e.alt='';e.src=t.src;e.style.cssText=`left:${t.l}px;top:${t.t}px;width:${t.w}px;height:${t.h}px`;t.el=e;if(o.found.includes(t.id)){if(o.day)e.classList.add('got');else e.hidden=true}$('flip').append(e)});
  const bg=$('flip').firstChild,show=()=>{if(G===o)$('flip').style.opacity=1};if(!bg.complete){$('flip').style.opacity=0;bg.onload=bg.onerror=show}else show();
  s=min()*1.3;x=(view.clientWidth-W*s)/2;y=(view.clientHeight+TOP-W*s)/2;draw();hud();o.last=Date.now();o.run=0;o.miss=0;o.tick=setInterval(tick,200);if(!o.day)wandUp()}
 /* ---------- screen change: a hole in the shape of a face, bowl, heart or star shrinks shut, then grows open ---------- */
@@ -241,12 +269,12 @@ async function swap(f){if(wiping)return f();wiping=true;const i=$('iris');wShape
 function stop(){if(G)clearInterval(G.tick);cancelAnimationFrame(raf)}
 // fetch the pictures of a level before it is opened
 const AH=new Map();function ahead(n){const k=lv(n).s;if(AH.has(k))return;AH.set(k,[`bg${k}.jpg`,...SC[k].cats.map((_,i)=>`c/${k}-${i}.webp`)].map(p=>{const i=new Image();i.src=A(p);return i}))}
-function play(n){setTimeout(()=>ahead(n+1),2500);const c=lv(n),sc=SC[c.s],ids=c.ids||pick(Math.min(c.n,sc.cats.length),sc.cats.length,n);
+function play(n){setTimeout(()=>ahead(n+1),2500);const c=lv(n),sc=SC[c.s],ids=(c.ids||pick(Math.min(c.n,sc.cats.length),sc.cats.length,n)).filter(i=>c.m==null||!MEME[c.m].rep.includes(i));
  const nk=n>=CFG.unlock.keys?3:0,sp=pick((c.a||0)+(c.b||0)+nk,sc.spots.length,n+50),spots=sp.map((i,j)=>[j<(c.a||0)?'a':j<(c.a||0)+(c.b||0)?'b':'k',i]);
  if(!S.cur||S.cur.n!==n)S.cur={n,found:[],wand:0};
  // things already picked up in a saved try keep counting if their places changed
  for(const k of 'abk'){const now=spots.filter(p=>p[0]===k).map(p=>k+p[1]),had=S.cur.found.filter(f=>f[0]===k),keep=had.filter(f=>now.includes(f));S.cur.found=S.cur.found.filter(f=>f[0]!==k).concat(keep,now.filter(f=>!keep.includes(f)).slice(0,had.length-keep.length))}
- save();start({n,sc:c.s,flip:c.f,hard:c.hard,T:build(c.s,c.f,ids,spots),found:S.cur.found});
+ save();start({n,sc:c.s,flip:c.f,hard:c.hard,m:c.m,T:build(c.s,c.f,ids,spots,c.m),found:S.cur.found});
  if(n===1&&!S.seen.tut&&!S.cur.found.length)tutorial();else if((c.a&&!S.seen.a)||(c.b&&!S.seen.b)){const k=c.a&&!S.seen.a?'a':'b';S.seen[k]=1;save();coach(`New challenge!<br>Find the ${k==='a'?'cat bowls':'fish toys'} too.`,4500)}else if(nk&&!S.seen.kt){S.seen.kt=1;save();const t=G.T.find(t=>t.k==='k'&&!G.found.includes(t.id));if(t){look(t);ring(t,true);coach('Find the hidden keys<br>to win extra hints.',6000);setTimeout(()=>document.querySelector('.ring.dim')?.remove(),6000)}}else if(c.hard)coach('Hard level: more to find than usual!',3000)}
 function playDaily(d,mode){const m=CFG.daily[mode],now=new Date(),sc=d%SC.length,seed=now.getMonth()*40+d;start({day:`${now.getFullYear()}-${now.getMonth()+1}-${d}`,d,mode,sc,flip:d%2,T:build(sc,d%2,pick(m.cats,SC[sc].cats.length,seed+99),[]),found:[],hearts:3,ms:m.sec*1000,lock:true});
  (async()=>{const me=G;while(wiping)await wait(50);for(const t of ['3','2','1','Go!']){if(G!==me)return;say(t,$('game').clientWidth/2,300);sfx(t==='Go!'?880:440,.2);await wait(700)}me.lock=false;me.last=Date.now()})()}
@@ -282,10 +310,21 @@ function tap(px,py){if(!G||G.lock||G.over)return;const wx=(px-x)/s,wy=(py-y)/s;l
  if(b)return hit(b);if(G.day){G.hearts--;sfx(150,.25,.2,'square');say('Miss!',px,py-20,{k:'#8d1f18',ms:700});$('view').animate([{transform:'none'},{transform:'translateX(-7px)'},{transform:'translateX(7px)'},{transform:'none'}],180);hud();if(G.hearts<=0)lose('Out of hearts')}else sfx(300,.05,.04)}
 const PR=[['Gotcha!','p-thumb.png','#1f7a28'],['Boop!','p-star.png','#a35a08'],['Purrfect!','p-heart.png','#a02b22'],['Busted!','hint.png','#1f4f8f'],['Sharp eyes!','p-crown.png','#8a4c05'],['Meowsome!','p-face.png','#8a3f10']],CB=['#2f211b','#1f7a3c','#2747a6','#7a2aa6','#a85d06'];
 function combo(X,Y){const n=G.run/CFG.comboStep;if(n%1)return false;const c=Math.min(4,n);$('hud').className='c'+c;say(G.run+' in a row!',X,Y,{k:CB[c],ms:1500});[0,4,7,12].forEach((k,i)=>sfx(660*2**(k/12),.25,.1,'triangle',.1+i*.07));return true}
-function hit(t,quiet){if(G.found.includes(t.id))return;const g=G,me=t.el,cat=t.k==='c';G.found.push(t.id);G.last=Date.now();if(cat){S.cats[G.sc+'-'+t.i]=1;job('cats')}if(t.k==='k')S.keys++;save();document.querySelector('.ring:not(.dim)')?.remove();if(!G.tut)document.querySelector('.ring.dim')?.remove();
+const bumpCount=(k='c')=>{const q=document.querySelector(`[data-c="${k}"]`);if(q){q.classList.remove('bump');void q.offsetWidth;q.classList.add('bump')}};
+// the meme cat gets its own moment: jumps to the middle, says its line, then goes to the counter. Tap to skip
+function memeShow(t,X,Y,w,done){const g=G,M=MEME[t.m],W0=$('game').clientWidth,H0=$('game').clientHeight,big=Math.min(W0*.62,H0*.4)*Math.min(1,t.w/t.h),e=document.createElement('div');g.lock=true;e.className='mm';
+ e.innerHTML=`<i class="glow"></i><b class="ln">${M.top}</b><img src="${t.fly}" alt="" style="width:${big}px"><b class="ln b2">${M.bot}</b><small>Meme cat found!</small>`;$('game').append(e);
+ const p=e.querySelector('img'),r=p.getBoundingClientRect(),q=$('game').getBoundingClientRect(),dx=X-(r.left-q.left+r.width/2),dy=Y-(r.top-q.top+r.height/2),k=w/r.width;
+ p.animate([{transform:`translate(${dx}px,${dy}px) scale(${k})`},{transform:`translate(${dx}px,${dy-20}px) scale(${k*1.5}) rotate(-6deg)`,offset:.3},{transform:'scale(1.14) rotate(4deg)',offset:.72},{transform:'none'}],{duration:620,easing:'ease-out'});
+ sfx(196,.12,.14,'square');sfx(262,.12,.14,'square',.13);sfx(392,.3,.16,'triangle',.28);setTimeout(()=>{if(G===g){meow(.62);around(3,W0/2,H0*.42,big*.62,big*.6,20)}},560);
+ let out=false;const end=()=>{if(out)return;out=true;const c=document.querySelector('[data-c="c"] img').getBoundingClientRect(),a=p.getBoundingClientRect();e.classList.add('go');
+  p.animate([{transform:'none'},{transform:`translate(${c.left+c.width/2-a.left-a.width/2}px,${c.top+c.height/2-a.top-a.height/2}px) scale(.12) rotate(-12deg)`}],{duration:420,easing:'cubic-bezier(.5,0,.8,.6)',fill:'forwards'}).onfinish=()=>{e.remove();g.lock=false;g.last=Date.now();sfx(1050,.08,.05);done()}};
+ setTimeout(end,3000);setTimeout(()=>e.onclick=end,700)}
+function hit(t,quiet){if(G.found.includes(t.id))return;const g=G,me=t.el,cat=t.k==='c';G.found.push(t.id);G.last=Date.now();if(cat){if(t.m==null)S.cats[G.sc+'-'+t.i]=1;else S.memes[t.m]=1;job('cats')}if(t.k==='k')S.keys++;save();document.querySelector('.ring:not(.dim)')?.remove();if(!G.tut)document.querySelector('.ring.dim')?.remove();
  G.run++;if(cat)meow(.9+Math.random()*.4);const f=523*2**([0,2,4,7,9][G.run%5]/12);sfx(f,.25);sfx(f*1.5,.25,.08,'triangle',.08);
  const E=t.e,ex=E[0]+E[2]/2,X=x+(G.flip?W-ex:ex)*s,Y=y+(E[1]+E[3]/2)*s,kind=Math.floor(Math.random()*SETS.length),last=!left().length,W0=$('game').clientWidth,H0=$('game').clientHeight;
  if(G.day)me.classList.add('got');else me.hidden=true;
+ if(t.m!=null&&!quiet)return memeShow(t,X,Y,E[2]*s,()=>{if(G!==g)return;hud();bumpCount();if(g.tut)g.tut('found');if(last)return win(700);wandUp()});
  // the cat itself pops out of the scene in its own shape
  const box=Math.max(E[2],E[3])*s,big=Math.min(W0*.6,Math.max(cat?120:76,box*1.35)),bw=E[2]*s*big/box,bh=E[3]*s*big/box,e=document.createElement('img');e.src=t.fly;e.alt='';e.style.cssText=`left:${X-bw/2}px;top:${Y-bh/2}px;width:${bw}px;height:${bh}px;z-index:2;filter:drop-shadow(0 3px 3px #0005)`;
  const fl=G.flip?' scaleX(-1)':'',k0=box/big,fh=document.createElement('div');fh.className='flash';fh.style.cssText=`left:${X-big*.7}px;top:${Y-big*.7}px;width:${big*1.4}px;height:${big*1.4}px`;$('fx').append(fh,e);go(fh,[{transform:'scale(.4)',opacity:.95},{transform:'scale(1.1)',opacity:0}],320);
@@ -297,7 +336,7 @@ function hit(t,quiet){if(G.found.includes(t.id))return;const g=G,me=t.el,cat=t.k
  e.animate(K,{duration:D0,easing:'linear',fill:'forwards'});
  for(let i=0;i<11;i++)setTimeout(()=>{if(G!==g)return;const [a,b]=arc(i/11);for(let q=0;q<2;q++)go(part(kind,X+a+Math.random()*26-13,Y+b+Math.random()*26-13,11+Math.random()*13),[{transform:'scale(.4)',opacity:1},{transform:'scale(1)',offset:.3},{transform:`translateY(18px) rotate(${Math.random()*80-40}deg) scale(.2)`,opacity:0}],620)},T0+T1*i/11);
  if(last)setTimeout(()=>G===g&&around(kind,W0/2,H0*.48,90,80,18),900);
- setTimeout(()=>{e.remove();if(G!==g)return;const q=document.querySelector(`[data-c="${t.k}"]`);if(q){q.classList.remove('bump');void q.offsetWidth;q.classList.add('bump')}around(kind,X+tx,Y+ty,24,22,7);sfx(1050,.08,.05)},D0);
+ setTimeout(()=>{e.remove();if(G!==g)return;bumpCount(t.k);around(kind,X+tx,Y+ty,24,22,7);sfx(1050,.08,.05)},D0);
  if(!quiet&&!last){const up=Y-big*.5-96;if(!combo(X,up<90?Y+big*.55:up)&&(G.run%4===2||Math.random()<.16)){const p=PR[Math.floor(Math.random()*PR.length)];say(p[0],X,up<90?Y+big*.5:up,{img:p[1],k:p[2]})}}else if(!last)combo(W0/2,H0*.4);
  if(G.tut)G.tut('found');if(last)return win();wandUp()}
 $('wand').onclick=()=>ad(async()=>{if(!G||G.day)return;const g=G;S.cur.wand=1;save();$('wand').hidden=true;for(let i=0;i<CFG.wandFinds;i++){if(G!==g||g.over)return;const t=left()[0];if(!t)return;look(t);await wait(650);if(G===g)hit(t,true);await wait(500)}});
@@ -308,12 +347,12 @@ let ct;function coach(h,ms){clearTimeout(ct);$('coach').innerHTML=h;$('coach').h
 function tutorial(){const t=G.T[0],g=G;look(t);ring(t,true);coach('Did you spot the cat?<br>Tap on it!');let st=0,zd=false;const hintStep=()=>{st=3;g.free=true;hud();coach('Tap the magnifier<br>to find a hidden cat.',6000)},done=()=>{G.tut=null;S.seen.tut=1;save()};
  G.tut=a=>{if(st===0&&a==='found'){st=1;$('over').innerHTML='';coach('More cats are hiding.<br>Drag to look around!',5000)}else if(a==='zoom'&&st<2)zd=true;else if(st===1&&a==='drag'){if(zd)return hintStep();st=2;coach(`Need a closer look?<br>${matchMedia('(pointer:coarse)').matches?'Pinch':'Scroll'} to zoom in.`,8000)}else if(st===2&&(a==='zoom'||a==='found'))hintStep();else if(st===3&&a==='found'){st=4;coach('');done()}else if(st===3&&a==='hint'){st=4;coach('Now find them all!',2500);done()}}}
 /* ending */
-async function win(){const g=G;g.over=true;$('hint').hidden=$('wand').hidden=true;coach('');$('over').innerHTML='';if(!g.day){S.cur=null;S.lvl=Math.max(S.lvl,g.n+1);S.bar++;job('levels');if(g.n%5===0)S.newCat=1}else{g.firstWin=!S.days[g.day];S.days[g.day]=g.mode;job('daily')}save();await wait(2150);if(G!==g)return;
- look({x:W/2,y:W/2},min());$('dim').style.opacity=.6;const cs=g.T.filter(t=>t.k==='c'),n=cs.length,rows=n<9?1:n<17?2:n<26?3:4,per=Math.ceil(n/rows),size=Math.min(30,118/per+4);
- $('party').innerHTML=`<div class="pola"><div class="shot">${im(`bg${g.sc}.jpg`,'pg')}${cs.map((t,i)=>{const r=Math.floor(i/per),m=Math.min(per,n-r*per),c=i%per;return `<img src="${t.fly}" alt="" style="width:${size}%;left:${50+(c-(m-1)/2)*(84/per)-size/2}%;bottom:${3+(rows-1-r)*(rows>3?13:16)}%;z-index:${r};animation-delay:${.35+i*.9/n}s">`}).join('')}</div><b>${SC[g.sc].name}</b><small>All ${n} cats found</small>${g.miss?'':`<div class="stamp">No<br>hints!</div>`}</div><div class="snapf"></div>`;$('party').hidden=false;
- cs.forEach((_,i)=>setTimeout(()=>G===g&&sfx(520+i*22,.07,.05),350+i*900/n));setTimeout(()=>{if(G!==g)return;sfx(1900,.04,.09,'square');sfx(900,.06,.09,'square',.07);jingle();confetti(46)},1650);
- let done=false;const next=()=>{if(done||G!==g)return;done=true;if(g.day){return swap(()=>{home();setTimeout(()=>g.firstWin?gift(1,'Daily reward',()=>daily(g.d,g.mode)):daily(g.d,g.mode),450)})}if(g.n%5===0&&g.n/5<=PRIZE.length){$('party').hidden=true;return newCat(g.n/5-1)}swap(()=>home({up:true}))};
- $('party').onclick=()=>next();setTimeout(next,4600)}
+async function win(delay=2150){const g=G;g.over=true;$('hint').hidden=$('wand').hidden=true;coach('');$('over').innerHTML='';if(!g.day){S.cur=null;S.lvl=Math.max(S.lvl,g.n+1);S.bar++;job('levels');if(g.n%5===0&&g.n/5<PRIZE.length)S.newCat=1}else{g.firstWin=!S.days[g.day];S.days[g.day]=g.mode;job('daily')}save();await wait(delay);if(G!==g)return;
+ look({x:W/2,y:W/2},min());$('dim').style.opacity=.6;const n=g.T.filter(t=>t.k==='c').length;
+ $('party').innerHTML=`<div class="pola"><div class="shot">${im(`bg${g.sc}.jpg`,g.flip?'pg f':'pg')}</div>${g.m!=null?`<img class="stk" src="${A(`meme/${MEME[g.m].f}.webp`)}" alt="">`:''}<b>${SC[g.sc].name}</b><small>All ${n} cats found</small>${g.miss?'':`<div class="stamp">No<br>hints!</div>`}</div><div class="snapf"></div>`;$('party').hidden=false;
+ setTimeout(()=>{if(G!==g)return;sfx(1900,.04,.09,'square');sfx(900,.06,.09,'square',.07);jingle();confetti(46)},750);
+ let done=false;const next=()=>{if(done||G!==g)return;done=true;if(g.day){return swap(()=>{home();setTimeout(()=>g.firstWin?gift(1,'Daily reward',()=>daily(g.d,g.mode)):daily(g.d,g.mode),450)})}if(g.n%5===0&&g.n/5<PRIZE.length){$('party').hidden=true;return newCat(g.n/5)}swap(()=>home({up:true}))};
+ $('party').onclick=()=>next();setTimeout(next,3700)}
 function newCat(i){full(`<h2 class="w">New album photo!</h2><div class="pola dev"><div class="shot">${im(`cat${i}.png`)}</div><b>${PRIZE[i][0]}</b><small>${PRIZE[i][1]}</small></div><button class="btn" style="margin-top:5cqh">Stick it in</button>`,()=>swap(()=>home({up:true})));sfx(1900,.04,.09,'square');setTimeout(()=>{jingle();confetti(60)},900);setTimeout(()=>meow(),1500)}
 function lose(why){const g=G;if(g.over)return;g.over=true;const n=left('c').length;modal(`<h2>${why}</h2>${im('cat2.png','pic')}<p>Only ${n} ${n===1?'cat':'cats'} to go</p><button class="btn wide" id="kg">${ic('play')} Keep going: +30 s, +1 heart</button><button class="btn go2 wide" id="ta">Try again</button>`,{c:'bl',close:()=>{home();daily(g.d,g.mode)}});sfx(300,.3);sfx(220,.5,.12,'triangle',.25);
  on('kg',()=>{onX=null;ad(()=>{g.over=false;g.ms+=30000;g.hearts=Math.max(1,g.hearts+1);g.t=Date.now();hud()})});on('ta',()=>{onX=null;closeM();swap(()=>playDaily(g.d,g.mode))})}

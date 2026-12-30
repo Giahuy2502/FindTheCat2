@@ -83,7 +83,8 @@ Level            component Level (object gốc duy nhất)
 └── Root         lật ngang bằng scale x = -1
     ├── Background
     ├── MainItems    Item_00, Item_01 ... các vật chính, kéo thả trực tiếp
-    └── Spots    chỗ đặt đồ phụ
+    ├── Spots    chỗ đặt đồ phụ
+    └── Special  vật đặc biệt (mèo meme), mỗi tranh một con
 ```
 
 - Không để Camera, AudioListener, EventSystem, Canvas hay manager trong scene level.
@@ -114,6 +115,15 @@ Level            component Level (object gốc duy nhất)
 - Vật bị che một phần (ngồi trong ủng, giỏ) có thêm hình nguyên con `Item_XX_Pop`, gắn vào `popSprite`. Con không bị che thì để trống ô đó.
 - Đồ phụ đứng trên mặt phẳng nhờ `baseHeight`, đặt trong prefab.
 - Đồ phụ phải trả về pool **trước khi** gỡ scene level, nếu không pool giữ object đã hủy.
+
+### 4.4 Vật đặc biệt (mèo meme)
+
+- Mỗi tranh có một con `Special` đặt sẵn trong scene. `LevelEntry.isSpecial` quyết định level nào bật nó, hiện là level 1 đến 10. `hideIds` là các vật chính nhường chỗ cho nó.
+- Nó là vật chính mang id 900 (`FoundRule.SPECIAL_ID`), nên đếm, kính lúp, lưu ván dở chạy như vật thường. Album của nó lưu riêng ở `PlayerSaveData.specials` theo `mapId`.
+- Bấm trúng thì mở `CanvasSpecial`, là popup nên game tự tạm dừng. Đũa phép tìm hộ thì bay như vật thường.
+- Hai hình trong `LevelX/Textures`: `Special.png` có viền nâu để đặt trong cảnh, `Special_Pop.png` có viền trắng để phóng to và làm sticker. Ảnh nhỏ cho album ở `Art/SpecialThumbs`.
+- Tên và câu chữ ở `SpecialDataSO`. Tự vẽ và tự nghĩ câu, **không dùng ảnh hay nhân vật meme có chủ**.
+- Nhập từ demo: `export_special.py`, rồi menu **Game/Level/Them vat dac biet con thieu**.
 
 ---
 
@@ -154,6 +164,8 @@ Level            component Level (object gốc duy nhất)
 - **Màn chuẩn 1080 × 1920.** `CanvasScaler` đặt cỡ này, chế độ Expand, nên số trong Inspector là pixel trên màn chuẩn. Lấy số từ `style.css` của demo thì nhân **2,25** (khung demo rộng 480).
 - Hình trong `Art/UI` xuất từ demo: 4 px ảnh bằng 3 đơn vị, `ArtImporter` tự đặt.
 - Chuỗi popup ở Home do `UIController.CoHomePopups()` chạy từng cái: hộp quà, mốc chìa khóa, tính năng mới. Popup không tự gọi popup sau.
+- **Hình album:** có sẵn hình đầu, xong mỗi 5 level nhận thêm một. Giữa Home là hình mới nhận nhất, bóng ở ô cuối trên dây là hình sắp nhận. Hỏi số hình đã có ở `RewardManager.CardCount`.
+- **Màn thắng** là ảnh trọn cảnh, không có vật nào, thêm sticker vật đặc biệt nếu level có. Level lật thì ảnh cũng lật.
 - **Night:** `ThemeSO` có hai bộ màu, `ThemeItem` gắn vào từng Image và Text để chọn vai trò màu. Chỉ đổi giao diện, không đụng tranh.
 - **Không gian màu là Gamma**, để màu và độ trong giống trình duyệt.
 - **Chữ có viền** dùng shader `Mobile/Distance Field - 2 Pass`, vẽ hết viền rồi mới vẽ mặt chữ. Giữ `Face Dilate` bằng 0. Shader này chỉ hiện đủ trong canvas Overlay.
@@ -231,7 +243,6 @@ Level            component Level (object gốc duy nhất)
 | Chỗ | Demo | Unity |
 |---|---|---|
 | Nhận quà | Bấm Claim mới cộng, tắt trang là mất | Cộng và lưu trước khi hiện popup |
-| Ảnh nhỏ treo ở Home | Phóng rất gần | Thấy rộng hơn |
 | Khoảng cách chữ | Sát | Thoáng hơn |
 
 ---
@@ -240,7 +251,7 @@ Level            component Level (object gốc duy nhất)
 
 | Muốn thêm | Làm gì | Sửa code chơi? |
 |---|---|---|
-| Tranh mới | Tạo thư mục `LevelX`, dựng scene, chạy *Kiem tra moi level*, thêm dòng trong `MapDataSO`, thêm tên và ảnh nhỏ vào `AlbumDataSO`, `ItemThumbSO` | Không |
+| Tranh mới | Tạo thư mục `LevelX`, dựng scene, chạy *Kiem tra moi level*, thêm dòng trong `MapDataSO`, thêm tên và ảnh nhỏ vào `AlbumDataSO`, `ItemThumbSO`, thêm vật đặc biệt vào `SpecialDataSO` | Không |
 | Thêm vật vào level cũ | Thêm vào **cuối** `mainItems`, chạy *Kiem tra moi level*, thêm ảnh nhỏ vào `ItemThumbSO` | Không |
 | Đổi mèo sang con khác | Thay hình trong level, `AlbumDataSO`, `ItemThumbSO`, tiếng kêu trong `SoundDataSO`, chữ trong canvas | Không |
 | Level có trò riêng | Class kế thừa `Level` trong `LevelX/Scripts`, gắn vào object gốc | Không |

@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12da5e842be46714faa9b0fe6c285e51, type: 3}
+  m_Name: SpecialDataSO
+  m_EditorClassIdentifier: Game.Runtime::SpecialDataSO
+  specials:
+  - mapId: 1
+    name: Couch Boss
+    topText: Me after
+    bottomText: one email
+    thumb: {fileID: 21300000, guid: 4bf028a9ce3072a49958ddcb8e652196, type: 3}
+  - mapId: 2
+    name: Gravity Tester
+    topText: Gravity?
+    bottomText: Still works
+    thumb: {fileID: 21300000, guid: 10631f03d2a08bc4c8e055189b887ef0, type: 3}
+  - mapId: 3
+    name: Salad Critic
+    topText: I ordered
+    bottomText: the fish
+    thumb: {fileID: 21300000, guid: ef90bb4870e1f1d4d8c4249576906ee1, type: 3}
+  - mapId: 4
+    name: Rising Loaf
+    topText: Loading
+    bottomText: 1%
+    thumb: {fileID: 21300000, guid: ae435e49073a0774fb3d93fa5615eee3, type: 3}
+  - mapId: 5
+    name: Burrito Mode
+    topText: Today is
+    bottomText: cancelled
+    thumb: {fileID: 21300000, guid: 45fb58d37d21f804ca3828f6e1616340, type: 3}
+  - mapId: 6
+    name: Box Inspector
+    topText: Perfect fit
+    bottomText: No notes
+    thumb: {fileID: 21300000, guid: 79361f9d46ba00347825e41bea7bba86, type: 3}
+  - mapId: 7
+    name: Bath Alarm
+    topText: Who said
+    bottomText: bath?
+    thumb: {fileID: 21300000, guid: ac07bf131da55a54894c82e0e4294de1, type: 3}
+  - mapId: 8
+    name: Office Cat
+    topText: Per my
+    bottomText: last email
+    thumb: {fileID: 21300000, guid: 35624a77a26b421468840d2816b8afd4, type: 3}
+  - mapId: 9
+    name: Confused Cat
+    topText: Excuse me
+    bottomText: what
+    thumb: {fileID: 21300000, guid: 6f6b933afed265945ada120a8f971eb9, type: 3}
+  - mapId: 10
+    name: Zen Master
+    topText: I am calm
+    bottomText: I am calm
+    thumb: {fileID: 21300000, guid: f767a3efad7183a4588afd4a672874b0, type: 3}

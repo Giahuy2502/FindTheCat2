@@ -16,6 +16,7 @@ Trong Unity:
 - Bấm Play ở scene nào cũng chạy từ `Loading.unity`. Đang mở `LevelX.unity` thì vào thẳng tranh đó.
 - Menu **Game/Level/Kiem tra moi level**: chạy sau khi thêm hay sửa level, để điền số vật vào `MapDataSO`.
 - Menu **Game/Level/Dung cac level con thieu**: dựng scene từ `level_import.json`, không ghi đè scene đã có.
+- Menu **Game/Level/Them vat dac biet con thieu**: thêm mèo meme vào scene chưa có.
 - Test: Window > General > Test Runner > EditMode.
 
 Ghi chú:

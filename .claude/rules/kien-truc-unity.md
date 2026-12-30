@@ -51,7 +51,7 @@ Trước khi viết phần nào thì đọc mục đó trong plan, không cần 
 | Xem việc còn lại, điều chờ chốt | 1 |
 | Lớp nào lo việc gì, ai gọi ai | 2 |
 | Đặt file, asmdef, quy tắc ảnh | 3 |
-| Scene `LevelX.unity`, `MapDataSO`, luật sinh level, `Item` | 4 |
+| Scene `LevelX.unity`, `MapDataSO`, luật sinh level, `Item`, mèo meme | 4 |
 | Vùng chạm, `InputManager`, `CameraController` | 5 |
 | Chuyển trạng thái, tải và gỡ level | 6 |
 | Canvas, popup, Night, chữ | 7 |

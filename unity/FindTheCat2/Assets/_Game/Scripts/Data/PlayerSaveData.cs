@@ -20,6 +20,7 @@ public class PlayerSaveData
     public bool isNewAlbum;          // co hinh album moi chua xem
     public List<int> seenFeatures = new List<int>();
     public PlayingSave playing = new PlayingSave();
+    public List<int> specials = new List<int>();    // mapId cua cac vat dac biet da tim
     public List<MapItems> collection = new List<MapItems>();
     public List<DailyWin> dailyWins = new List<DailyWin>();
     public WheelSave wheel = new WheelSave();

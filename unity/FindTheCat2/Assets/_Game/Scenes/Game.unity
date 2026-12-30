@@ -2528,6 +2528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Runtime::RewardManager
   rewardConfigSO: {fileID: 11400000, guid: 8ba7b0416d9898145ad65db36fc88241, type: 2}
   dailyConfigSO: {fileID: 11400000, guid: 033e8c2e568e6c64b92de3f8184c0401, type: 2}
+  albumDataSO: {fileID: 11400000, guid: 75cd42f65ea21be4287eb118675f0152, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

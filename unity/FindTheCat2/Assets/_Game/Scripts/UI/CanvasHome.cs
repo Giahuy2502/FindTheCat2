@@ -26,8 +26,6 @@ public class CanvasHome : UICanvas
     private Tween callTween;
     private Tween breathTween;
 
-    public int CardCount => albumDataSO.CardCount;
-
     private GameManager GameManager => GameManager.Instance;
     private RewardManager RewardManager => RewardManager.Instance;
     private DataManager DataManager => DataManager.Instance;
@@ -69,19 +67,20 @@ public class CanvasHome : UICanvas
         int level = Save.level;
         int step = RewardManager.RewardConfigSO.AlbumStep;
         int doneCount = (level - 1) % step;
-        int cardIndex = RewardManager.CardCount;
-        bool isAll = cardIndex >= albumDataSO.CardCount;
-        AlbumDataSO.Card card = albumDataSO.GetCard(cardIndex);
+        int owned = RewardManager.CardCount;                  // giua Home la hinh moi nhan nhat, bong o tam cuoi la hinh sap nhan
+        AlbumDataSO.Card card = albumDataSO.GetCard(owned - 1);
+        Sprite nextCard = owned < albumDataSO.CardCount ? albumDataSO.GetCard(owned).sprite : null;
         cardImage.sprite = card.sprite;
-        cardNameText.text = isAll ? "All collected" : card.name;
+        cardNameText.text = card.name;
 
         for (int i = 0; i < pins.Length; i++)
         {
             int pinLevel = level - doneCount + i;
             bool isDone = i < doneCount;
             bool isLast = i == pins.Length - 1;
-            Sprite picture = isDone ? albumDataSO.GetMap(DataManager.MapDataSO.GetNormal(pinLevel).mapId).thumb : null;
-            pins[i].OnInit(pinLevel, picture, !isDone && isLast ? card.sprite : null, i == doneCount, isLevelUp && i == doneCount - 1);
+            LevelConfig config = DataManager.MapDataSO.GetNormal(pinLevel);
+            Sprite picture = isDone ? albumDataSO.GetMap(config.mapId).thumb : null;
+            pins[i].OnInit(pinLevel, picture, !isDone && isLast ? nextCard : null, config.isFlip, i == doneCount, isLevelUp && i == doneCount - 1);
         }
 
         bool isHard = DataManager.MapDataSO.GetNormal(level).isHard;

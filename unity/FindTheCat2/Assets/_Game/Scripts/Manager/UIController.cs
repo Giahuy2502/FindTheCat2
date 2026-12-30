@@ -7,6 +7,7 @@ using UnityEngine;
 public class UIController : Singleton<UIController>
 {
     private const float WIN_DELAY = 2.15f;                   // cho vat cuoi bay xong
+    private const float SPECIAL_WIN_DELAY = 0.7f;            // vat cuoi la vat dac biet thi da co man rieng
 
     [SerializeField] private CameraController cameraController;
     [SerializeField] private Canvas mainCanvas;
@@ -68,6 +69,9 @@ public class UIController : Singleton<UIController>
         UIManager.Open<CanvasFail>().OnInit(isTimeUp, LevelManager.Level.CountLeft(ItemType.Main));
         SoundManager.Instance.PlayFx(FxID.Lose);
     }
+
+    // man rieng khi tim duoc vat dac biet
+    public void ShowSpecial(Item item, Action onDone) => UIManager.Open<CanvasSpecial>().OnInit(LevelManager.Level, item, onDone);
 
     // bao tai level loi
     public void ShowLoadFail() => EffectManager.Instance.PlayNotice("Could not load. Try again!");
@@ -170,7 +174,9 @@ public class UIController : Singleton<UIController>
     {
         GamePlay.OnEndGame();
         if (config.mode == LevelMode.Normal) GameManager.PreloadCurrentLevel();   // save da tang level nen day la level ke tiep
-        yield return new WaitForSeconds(WIN_DELAY);
+        bool isSpecial = UIManager.IsOpened<CanvasSpecial>();
+        while (UIManager.IsOpened<CanvasSpecial>()) yield return null;
+        yield return new WaitForSeconds(isSpecial ? SPECIAL_WIN_DELAY : WIN_DELAY);
         cameraController.LookAll();
         CanvasVictory victory = UIManager.Open<CanvasVictory>();
         victory.OnInit(LevelManager.Level, LevelManager.IsUsedHint);
@@ -181,9 +187,8 @@ public class UIController : Singleton<UIController>
             GameManager.GoHomeWithCover(false, () => ShowDailyAfterWin(config));
             yield break;
         }
-        int step = RewardManager.RewardConfigSO.AlbumStep;
-        int card = config.level / step - 1;
-        if (config.level % step == 0 && card < UIManager.GetUI<CanvasHome>().CardCount)
+        int card = RewardManager.GetCardOnWin(config.level);
+        if (card >= 0)
         {
             bool isDone = false;
             UIManager.Open<CanvasNewAlbum>().OnInit(card, () => isDone = true);

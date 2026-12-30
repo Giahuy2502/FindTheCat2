@@ -13,6 +13,7 @@ public static class LevelValidator
 {
     private const float HALF_SCENE = Variables.SCENE_SIZE / Variables.PIXELS_PER_UNIT / 2f;
     private const float MIN_SPOT_DISTANCE = 0.54f;
+    private static readonly HashSet<int> specialMaps = new HashSet<int>();
     private const string MAP_DATA = "Assets/_Game/ScriptableObject/MapDataSO.asset";
 
     // kiem tra het va in ket qua ra Console
@@ -34,6 +35,7 @@ public static class LevelValidator
         SerializedProperty infos = data.FindProperty("mapInfos");
         List<int> mapIds = LevelImporter.GetMapIds();
         infos.arraySize = mapIds.Count;
+        specialMaps.Clear();
         Dictionary<int, int> spotCounts = new Dictionary<int, int>();
         for (int i = 0; i < mapIds.Count; i++)
         {
@@ -51,6 +53,7 @@ public static class LevelValidator
         for (int level = 1; level <= 60; level++)            // du de quay het moi tranh va moi kieu level
         {
             LevelConfig config = mapData.GetNormal(level);
+            if (config.isSpecial && !specialMaps.Contains(config.mapId)) errors.Add("Level " + level + " can vat dac biet, Level" + config.mapId + " chua co");
             int need = config.spotItems.Count;
             int expect = CountExpected(level, data);
             if (need < expect) errors.Add("Level " + level + " can " + expect + " cho dat, Level" + config.mapId + " chi co " + spotCounts[config.mapId]);
@@ -113,6 +116,10 @@ public static class LevelValidator
 
         SerializedObject data = new SerializedObject(level);
         SerializedProperty items = data.FindProperty("mainItems");
+        Item special = data.FindProperty("specialItem").objectReferenceValue as Item;
+        if (special != null && level.SpecialPicture == null) errors.Add(name + ": vat dac biet thieu hinh lon");
+        if (special != null && (Mathf.Abs(special.TouchCenter.x) > HALF_SCENE || Mathf.Abs(special.TouchCenter.y) > HALF_SCENE)) errors.Add(name + ": vat dac biet nam ngoai tranh");
+        if (special != null) specialMaps.Add(mapId);
         SerializedProperty spots = data.FindProperty("spots");
         itemCount = items.arraySize;
         spotCount = spots.arraySize;

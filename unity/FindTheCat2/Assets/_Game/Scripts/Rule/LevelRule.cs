@@ -26,10 +26,11 @@ public static class LevelRule
         LevelConfig config = new LevelConfig
         {
             mode = MyNamespace.LevelMode.Normal, level = level,
-            mapId = entry.mapId, isFlip = entry.isFlip, isHard = entry.isHard
+            mapId = entry.mapId, isFlip = entry.isFlip, isHard = entry.isHard, isSpecial = entry.isSpecial
         };
         bool isAllItems = entry.itemIds == null || entry.itemIds.Length == 0;
         config.itemIds.AddRange(isAllItems ? SeededPick.Pick(itemCount, itemCount, level) : entry.itemIds);
+        if (entry.isSpecial && entry.hideIds != null) config.itemIds.RemoveAll(id => System.Array.IndexOf(entry.hideIds, id) >= 0);
 
         int total = entry.sideACount + entry.sideBCount + keyCount;
         List<int> spots = SeededPick.Pick(total, spotCount, level + 50);
