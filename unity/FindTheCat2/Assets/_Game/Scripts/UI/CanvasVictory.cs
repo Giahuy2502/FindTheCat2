@@ -48,7 +48,7 @@ public class CanvasVictory : UICanvas
         dim.alpha = 0f;
         dim.DOFade(1f, 0.35f).SetLink(gameObject);
         photo.DOKill();
-        photo.anchoredPosition = Vector2.up * 900f;
+        photo.anchoredPosition = Vector2.up * 2025f;
         photo.DOAnchorPos(Vector2.zero, 0.5f).SetEase(Ease.OutBack, 1.1f).SetLink(gameObject);
         flash.color = new Color(1f, 1f, 1f, 0f);
         stamp.gameObject.SetActive(!isUsedHint);

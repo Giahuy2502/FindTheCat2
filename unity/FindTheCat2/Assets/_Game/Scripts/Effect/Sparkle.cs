@@ -17,7 +17,7 @@ public class Sparkle : UIUnit
         Rect.localScale = Vector3.zero;
         Insert(0f, duration * 0.22f, pos, 1.15f, angle);
         Insert(duration * 0.22f, duration * 0.43f, pos + drift * 0.5f, 1f, angle);
-        Insert(duration * 0.65f, duration * 0.35f, pos + drift + Vector2.down * 10f, 0.3f, angle * 2f);
+        Insert(duration * 0.65f, duration * 0.35f, pos + drift + Vector2.down * 22f, 0.3f, angle * 2f);
         sequence.Insert(duration * 0.65f, image.DOFade(0f, duration * 0.35f));
     }
 
@@ -26,8 +26,8 @@ public class Sparkle : UIUnit
     {
         Begin(sprite, pos, size);
         Rect.localScale = Vector3.one * 0.4f;
-        Insert(0f, 0.19f, pos + Vector2.down * 5f, 1f, 0f);
-        Insert(0.19f, 0.43f, pos + Vector2.down * 18f, 0.2f, Random.Range(-40f, 40f));
+        Insert(0f, 0.19f, pos + Vector2.down * 11f, 1f, 0f);
+        Insert(0.19f, 0.43f, pos + Vector2.down * 40f, 0.2f, Random.Range(-40f, 40f));
         sequence.Insert(0.19f, image.DOFade(0f, 0.43f));
     }
 

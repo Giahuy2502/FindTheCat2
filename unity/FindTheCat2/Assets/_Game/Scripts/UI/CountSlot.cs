@@ -12,8 +12,8 @@ public class CountSlot : MonoBehaviour
     [SerializeField] private TextMeshProUGUI countText;
     [SerializeField] private GameObject doneIcon;            // dau tich khi tim du, chia khoa khong co
     [SerializeField] private LayoutElement layout;
-    [SerializeField] private float wideWidth = 92f;
-    [SerializeField] private float narrowWidth = 78f;        // co 3 o thi thu hep
+    [SerializeField] private float wideWidth = 207f;
+    [SerializeField] private float narrowWidth = 175.5f;       // co 3 o thi thu hep
 
     public ItemType Type => type;
     public Vector2 IconPosition => icon.position;

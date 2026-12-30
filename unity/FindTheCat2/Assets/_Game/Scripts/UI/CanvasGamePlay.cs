@@ -26,8 +26,8 @@ public class CanvasGamePlay : UICanvas
     [SerializeField] private Button wandButton;
     [SerializeField] private RectTransform coach;
     [SerializeField] private TextMeshProUGUI coachText;
-    [SerializeField] private float panelLeftX = 14f;
-    [SerializeField] private float panelRightX = -72f;
+    [SerializeField] private float panelLeftX = 31.5f;
+    [SerializeField] private float panelRightX = -162f;
     private readonly Dictionary<ItemType, int> totals = new Dictionary<ItemType, int>();
     private CameraController cameraController;
     private bool isCombo;

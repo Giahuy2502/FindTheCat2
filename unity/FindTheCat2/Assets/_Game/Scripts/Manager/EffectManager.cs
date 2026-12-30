@@ -49,7 +49,7 @@ public class EffectManager : Singleton<EffectManager>
         float unit = 1f / cameraController.WorldPerPixel() * CanvasSize.x / Screen.width;   // 1 don vi Unity rong bao nhieu don vi canvas
         Vector2 seen = (Vector2)item.PopSprite.bounds.size * unit;
         float box = Mathf.Max(seen.x, seen.y);
-        float big = Mathf.Min(CanvasSize.x * 0.6f, Mathf.Max(isMain ? 120f : 76f, box * 1.35f));
+        float big = Mathf.Min(CanvasSize.x * 0.6f, Mathf.Max(isMain ? 270f : 171f, box * 1.35f));
         Vector2 pos = WorldToCanvas(item.PopCenter);
         Vector2 target = ScreenToCanvas(UIController.GetCountPosition(item.Type));
         Vector2 center = new Vector2(0f, CanvasSize.y * 0.02f);
@@ -62,7 +62,7 @@ public class EffectManager : Singleton<EffectManager>
         Spawn<FoundFly>(PoolType.FoundFly).Play(item.PopSprite, pos, seen * (big / box), box / big, isFlip, target, isLast ? center : (Vector2?)null, () =>
         {
             UIController.BumpCount(type);
-            PlayBurst(sprites, target, new Vector2(24f, 22f), 7);
+            PlayBurst(sprites, target, new Vector2(54f, 50f), 7);
             SoundManager.PlayFx(FxID.Collect);
         });
 
@@ -75,7 +75,7 @@ public class EffectManager : Singleton<EffectManager>
         }
         if (isLast)
         {
-            Delay(0.9f, () => PlayBurst(sprites, center, new Vector2(90f, 80f), 18));
+            Delay(0.9f, () => PlayBurst(sprites, center, new Vector2(202f, 180f), 18));
             return;
         }
         PlayWord(pos, big, isQuiet);
@@ -85,7 +85,7 @@ public class EffectManager : Singleton<EffectManager>
     public void PlayMiss(Vector3 worldPos, bool isDaily)
     {
         SoundManager.PlayFx(isDaily ? FxID.Miss : FxID.Tap);
-        if (isDaily) Say("Miss!", WorldToCanvas(worldPos) + Vector2.up * 20f, missMaterial, null, 0.7f);
+        if (isDaily) Say("Miss!", WorldToCanvas(worldPos) + Vector2.up * 45f, missMaterial, null, 0.7f);
     }
 
     // so dem nguoc giua man hinh truoc khi vao Daily
@@ -106,16 +106,16 @@ public class EffectManager : Singleton<EffectManager>
         for (int i = 0; i < amount; i++)
         {
             Sprite[] sprites = sparkleSets[i % sparkleSets.Length].sprites;
-            Vector2 pos = new Vector2(Random.Range(-0.5f, 0.5f) * CanvasSize.x, CanvasSize.y * 0.5f + 24f);
-            Spawn<Confetti>(PoolType.Confetti).Play(sprites[Random.Range(0, sprites.Length)], pos, CanvasSize.y, Random.Range(14f, 26f));
+            Vector2 pos = new Vector2(Random.Range(-0.5f, 0.5f) * CanvasSize.x, CanvasSize.y * 0.5f + 54f);
+            Spawn<Confetti>(PoolType.Confetti).Play(sprites[Random.Range(0, sprites.Length)], pos, CanvasSize.y, Random.Range(32f, 58f));
         }
     }
 
     // loi khen hoac chuoi lien tiep, dat tren vat, sat mep tren thi dat xuong duoi
     private void PlayWord(Vector2 pos, float big, bool isQuiet)
     {
-        bool isTop = pos.y + big * 0.5f + 96f > CanvasSize.y * 0.5f - 90f;
-        Vector2 wordPos = isQuiet ? new Vector2(0f, CanvasSize.y * 0.1f) : pos + (isTop ? Vector2.down : Vector2.up) * (big * 0.5f + 48f);
+        bool isTop = pos.y + big * 0.5f + 216f > CanvasSize.y * 0.5f - 202f;
+        Vector2 wordPos = isQuiet ? new Vector2(0f, CanvasSize.y * 0.1f) : pos + (isTop ? Vector2.down : Vector2.up) * (big * 0.5f + 108f);
         if (foundCount % COMBO_STEP == 0)
         {
             int step = Mathf.Min(foundCount / COMBO_STEP, comboMaterials.Length);
@@ -134,9 +134,9 @@ public class EffectManager : Singleton<EffectManager>
     {
         FloatText unit = Spawn<FloatText>(PoolType.FloatText);
         unit.SetContent(content, material, icon);
-        float limitX = Mathf.Max(0f, CanvasSize.x * 0.5f - unit.Width * 0.5f - 12f);
+        float limitX = Mathf.Max(0f, CanvasSize.x * 0.5f - unit.Width * 0.5f - 27f);
         pos.x = Mathf.Clamp(pos.x, -limitX, limitX);
-        pos.y = Mathf.Clamp(pos.y, -CanvasSize.y * 0.5f + 150f, CanvasSize.y * 0.5f - 110f);
+        pos.y = Mathf.Clamp(pos.y, -CanvasSize.y * 0.5f + 338f, CanvasSize.y * 0.5f - 248f);
         unit.Play(pos, duration);
     }
 
@@ -147,9 +147,9 @@ public class EffectManager : Singleton<EffectManager>
         {
             float angle = Mathf.PI * 2f * (i + Random.value * 0.6f) / amount;
             Vector2 way = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
-            Vector2 drift = new Vector2(way.x * Random.Range(16f, 38f), way.y * Random.Range(14f, 32f));
+            Vector2 drift = new Vector2(way.x * Random.Range(36f, 86f), way.y * Random.Range(32f, 72f));
             Vector2 at = pos + Vector2.Scale(way, radius) * Random.Range(1f, 1.22f);
-            Spawn<Sparkle>(PoolType.Sparkle).PlayBurst(sprites[Random.Range(0, sprites.Length)], at, drift, Random.Range(15f, 32f));
+            Spawn<Sparkle>(PoolType.Sparkle).PlayBurst(sprites[Random.Range(0, sprites.Length)], at, drift, Random.Range(34f, 72f));
         }
     }
 
@@ -158,8 +158,8 @@ public class EffectManager : Singleton<EffectManager>
     {
         for (int i = 0; i < 2; i++)
         {
-            Vector2 at = pos + new Vector2(Random.Range(-13f, 13f), Random.Range(-13f, 13f));
-            Spawn<Sparkle>(PoolType.Sparkle).PlayTrail(sprites[Random.Range(0, sprites.Length)], at, Random.Range(11f, 24f));
+            Vector2 at = pos + new Vector2(Random.Range(-29f, 29f), Random.Range(-29f, 29f));
+            Spawn<Sparkle>(PoolType.Sparkle).PlayTrail(sprites[Random.Range(0, sprites.Length)], at, Random.Range(25f, 54f));
         }
     }
 

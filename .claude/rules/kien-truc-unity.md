@@ -40,7 +40,7 @@ Assets/_Game
 - Chỉ giữ level đang chơi và level tải trước trong bộ nhớ, không kéo hình hay vật của level vào ScriptableObject hay `Game.unity`.
 - Project 2D, Built-in Render Pipeline. Không thêm URP.
 - Mọi lần đổi màn đi qua `UIController.CoCover()` và `CoUncover()`.
-- Màn dọc, chừa tai thỏ bằng `Screen.safeArea`.
+- Màn chuẩn 1080 × 1920, dọc, chừa tai thỏ bằng `Screen.safeArea`.
 
 ### Chi tiết trong `UNITY_PLAN.md`
 

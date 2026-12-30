@@ -43,7 +43,7 @@ public class HomePin : MonoBehaviour
         rect.anchoredPosition = basePos;
         rect.localRotation = Quaternion.Euler(0f, 0f, baseAngle);
         if (!isNew) return;
-        rect.anchoredPosition = basePos + Vector2.up * 220f;
+        rect.anchoredPosition = basePos + Vector2.up * 495f;
         rect.localRotation = Quaternion.Euler(0f, 0f, -30f);
         rect.DOAnchorPos(basePos, 0.7f).SetDelay(0.35f).SetEase(Ease.OutBack).SetLink(gameObject);
         rect.DOLocalRotate(new Vector3(0f, 0f, baseAngle), 0.7f).SetDelay(0.35f).SetEase(Ease.OutBack).SetLink(gameObject);

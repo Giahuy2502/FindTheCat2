@@ -33,8 +33,8 @@ public class CanvasNewAlbum : UICanvas
         storyText.text = card.story;
         image.sprite = card.sprite;
         photo.DOKill();
-        photo.anchoredPosition = new Vector2(photo.anchoredPosition.x, 900f);
-        photo.DOAnchorPosY(20f, 0.6f).SetEase(Ease.OutBack).SetLink(gameObject);
+        photo.anchoredPosition = new Vector2(photo.anchoredPosition.x, 2025f);
+        photo.DOAnchorPosY(45f, 0.6f).SetEase(Ease.OutBack).SetLink(gameObject);
         image.DOKill();
         image.color = new Color(0f, 0f, 0f, 0.25f);
         image.DOColor(Color.white, 1.5f).SetDelay(0.5f).SetLink(gameObject);

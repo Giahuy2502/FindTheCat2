@@ -69,6 +69,19 @@ public class AssetTest
         CollectionAssert.AreEqual(new[] { "Loading", "Game" }, names);
     }
 
+    // moi canvas trong scene phai theo man chuan 1080 x 1920
+    [Test]
+    public void CanvasScaler_Is1080x1920()
+    {
+        foreach (string name in new[] { "Loading", "Game" })
+        {
+            EditorSceneManager.OpenScene("Assets/_Game/Scenes/" + name + ".unity");
+            UnityEngine.UI.CanvasScaler[] scalers = Object.FindObjectsByType<UnityEngine.UI.CanvasScaler>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            Assert.IsNotEmpty(scalers);
+            foreach (UnityEngine.UI.CanvasScaler scaler in scalers) Assert.AreEqual(new Vector2(1080f, 1920f), scaler.referenceResolution, name + "/" + scaler.name);
+        }
+    }
+
     // project 2D dung Built-in, them URP vao thi shader va vat lieu hien tai khong ve duoc
     [Test]
     public void RenderPipeline_IsBuiltIn()

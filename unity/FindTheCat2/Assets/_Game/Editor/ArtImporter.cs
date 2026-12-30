@@ -86,7 +86,7 @@ public class ArtImporter : AssetPostprocessor
     {
         string name = Path.GetFileNameWithoutExtension(path);
         if (path.Contains("/Levels/")) return name == "Background" ? 100f : 300f;
-        if (path.Contains("/Art/UI/")) return 300f;           // hinh xuat gap 3 lan co that
+        if (path.Contains("/Art/UI/")) return 400f / 3f;      // 4 px anh = 3 don vi tren man chuan 1080 x 1920
         if (path.Contains("/Art/Items/"))
         {
             switch (name)

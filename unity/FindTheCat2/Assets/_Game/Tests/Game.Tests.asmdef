@@ -1,6 +1,6 @@
 {
     "name": "Game.Tests",
-    "references": ["Game.Runtime", "Game.Rule", "Game.Editor", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["Game.Runtime", "Game.Rule", "Game.Editor", "UnityEngine.UI", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "overrideReferences": true,
     "precompiledReferences": ["nunit.framework.dll"],

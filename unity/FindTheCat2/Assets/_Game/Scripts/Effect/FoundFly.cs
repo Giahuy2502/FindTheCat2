@@ -9,7 +9,7 @@ public class FoundFly : UIUnit
     public const float POP_SECOND = 0.48f;
     public const float LAST_POP_SECOND = 1.5f;               // con cuoi bay ra giua man hinh truoc
     public const float FLY_SECOND = 0.43f;
-    private const float END_SIZE = 34f;
+    private const float END_SIZE = 76f;
 
     [SerializeField] private Image image;
     private Sequence sequence;
@@ -33,7 +33,7 @@ public class FoundFly : UIUnit
         {
             Vector2 way = mid - from;
             Add(0.42f, 0.22f, 1.1f, 8f);
-            sequence.Insert(0.42f, Rect.DOAnchorPos(from + way * 0.55f + Vector2.up * 70f, 0.22f).SetEase(Ease.OutSine));
+            sequence.Insert(0.42f, Rect.DOAnchorPos(from + way * 0.55f + Vector2.up * 158f, 0.22f).SetEase(Ease.OutSine));
             Add(0.64f, 0.22f, 1.25f, 0f);
             sequence.Insert(0.64f, Rect.DOAnchorPos(mid, 0.22f).SetEase(Ease.InSine));
             Add(0.86f, 0.14f, 1.45f, 0f);
@@ -56,7 +56,7 @@ public class FoundFly : UIUnit
     public static Vector2 GetArc(Vector2 from, Vector2 to, float p)
     {
         Vector2 way = to - from;
-        float bend = Mathf.Min(90f, Mathf.Abs(way.x) * 0.3f + 20f) * (way.x < 0f ? 1f : -1f);
+        float bend = Mathf.Min(202f, Mathf.Abs(way.x) * 0.3f + 45f) * (way.x < 0f ? 1f : -1f);
         return new Vector2(from.x + way.x * p + Mathf.Sin(p * Mathf.PI) * bend, from.y + way.y * (p * p * 0.55f + p * 0.45f));
     }
 

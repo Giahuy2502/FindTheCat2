@@ -15,7 +15,7 @@ public class Confetti : UIUnit
         Place(pos, Vector2.one * size);
         float duration = Random.Range(1.8f, 3.4f);
         sequence = DOTween.Sequence().SetDelay(Random.Range(0f, 0.7f)).OnComplete(() => SimplePool.Despawn(this));
-        sequence.Append(Rect.DOAnchorPos(pos + new Vector2(Random.Range(-60f, 60f), -height - 80f), duration).SetEase(Ease.InOutSine));
+        sequence.Append(Rect.DOAnchorPos(pos + new Vector2(Random.Range(-135f, 135f), -height - 180f), duration).SetEase(Ease.InOutSine));
         sequence.Join(Rect.DOLocalRotate(new Vector3(0f, 0f, Random.Range(-900f, 900f)), duration, RotateMode.FastBeyond360).SetEase(Ease.Linear));
     }
 

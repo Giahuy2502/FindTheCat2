@@ -151,7 +151,8 @@ Level            component Level (object gốc duy nhất)
 - `UICanvas` có ô `layer`, `isPopup`, `card` (tấm bảng nảy khi mở), `safeArea` (phần tránh tai thỏ).
 - Hàng nút dưới Home xếp theo thứ tự mở khóa: Wheel, Daily, Keys, Tasks. Đổi level mở khóa thì xếp lại nút.
 - Năm lớp trong `Game.unity`: CanvasScreen 0, CanvasEffect 10, CanvasPopup 20, CanvasEffectTop 25, CanvasCover 30.
-- `CanvasScaler` cỡ chuẩn **480 × 854**, chế độ Expand. 1 px của demo bằng 1 đơn vị, số trong `style.css` dùng thẳng.
+- **Màn chuẩn 1080 × 1920.** `CanvasScaler` đặt cỡ này, chế độ Expand, nên số trong Inspector là pixel trên màn chuẩn. Lấy số từ `style.css` của demo thì nhân **2,25** (khung demo rộng 480).
+- Hình trong `Art/UI` xuất từ demo: 4 px ảnh bằng 3 đơn vị, `ArtImporter` tự đặt.
 - Chuỗi popup ở Home do `UIController.CoHomePopups()` chạy từng cái: hộp quà, mốc chìa khóa, tính năng mới. Popup không tự gọi popup sau.
 - **Night:** `ThemeSO` có hai bộ màu, `ThemeItem` gắn vào từng Image và Text để chọn vai trò màu. Chỉ đổi giao diện, không đụng tranh.
 - **Không gian màu là Gamma**, để màu và độ trong giống trình duyệt.

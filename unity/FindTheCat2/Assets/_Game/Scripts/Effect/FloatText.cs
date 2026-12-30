@@ -33,7 +33,7 @@ public class FloatText : UIUnit
         sequence.Append(Rect.DOScale(1.22f, duration * 0.13f)).Join(group.DOFade(1f, duration * 0.13f)).Join(Rect.DOLocalRotate(new Vector3(0f, 0f, -3f), duration * 0.13f));
         sequence.Append(Rect.DOScale(1f, duration * 0.09f)).Join(Rect.DOLocalRotate(Vector3.zero, duration * 0.09f));
         sequence.AppendInterval(duration * 0.56f);
-        sequence.Append(Rect.DOAnchorPosY(pos.y + 26f, duration * 0.22f)).Join(group.DOFade(0f, duration * 0.22f));
+        sequence.Append(Rect.DOAnchorPosY(pos.y + 58f, duration * 0.22f)).Join(group.DOFade(0f, duration * 0.22f));
     }
 
     // dung tween khi ve pool

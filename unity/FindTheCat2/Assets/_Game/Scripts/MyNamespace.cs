@@ -31,6 +31,6 @@ namespace MyNamespace
         public const string DATE_FORMAT = "yyyy-MM-dd";
         public const float SCENE_SIZE = 1254f;          // canh rong bao nhieu pixel
         public const float PIXELS_PER_UNIT = 100f;
-        public const float TOP_BAR_HEIGHT = 52f;        // theo don vi canvas
+        public const float TOP_BAR_HEIGHT = 117f;       // theo don vi canvas, man chuan 1080 x 1920
     }
 }
