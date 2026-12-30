@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f8ea12d6cdfb2d40b9f15f2de75ffeb, type: 3}
+  m_Name: SoundDataSO
+  m_EditorClassIdentifier: Game.Runtime::SoundDataSO
+  fxs:
+  - id: 0
+    clip: {fileID: 8300000, guid: aaa63cbccaa40c046a6b92d6ba97023d, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 1
+    clip: {fileID: 8300000, guid: c6f36a00d4130bc448c3a05f837e9c46, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 2
+    clip: {fileID: 8300000, guid: 83461e3e08c1b25469a35fff111dd21c, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 3
+    clip: {fileID: 8300000, guid: 1bf624df34ee0d6418824b4e66271171, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 4
+    clip: {fileID: 8300000, guid: 3918aa027c7d24d45ae44e3819853c9e, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 5
+    clip: {fileID: 8300000, guid: 724f1ee2005d3814c831e61717dd22b7, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 6
+    clip: {fileID: 8300000, guid: 3bf58168b8a01684299c1a138773ab4e, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 7
+    clip: {fileID: 8300000, guid: 2732f99ed6c226a40a4126e1eb0e6ac7, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 8
+    clip: {fileID: 8300000, guid: 2732f99ed6c226a40a4126e1eb0e6ac7, type: 3}
+    volume: 1
+    pitch: 2
+  - id: 9
+    clip: {fileID: 8300000, guid: 41c34f4a4e24c92459e8393f6ffa04e9, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 10
+    clip: {fileID: 8300000, guid: 1b23ff34b7f23c14f8f88234c1747d83, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 11
+    clip: {fileID: 8300000, guid: 7cc7e2634b762f54c9f1b4423c542f52, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 12
+    clip: {fileID: 8300000, guid: bd3f6b139a955c2488ee3e67811b75c1, type: 3}
+    volume: 1
+    pitch: 1
+  - id: 13
+    clip: {fileID: 8300000, guid: b450f88c7e0722e4295ef99efff9d6b3, type: 3}
+    volume: 1
+    pitch: 1
+  sounds:
+  - id: 1
+    clip: {fileID: 8300000, guid: 0fd87e7e7f7fbde4bbf18e94454cd0e1, type: 3}
+    volume: 1

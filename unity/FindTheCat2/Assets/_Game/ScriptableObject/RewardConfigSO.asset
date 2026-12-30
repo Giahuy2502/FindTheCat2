@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9a877dd8d512ac4185b3f53399e2780, type: 3}
+  m_Name: RewardConfigSO
+  m_EditorClassIdentifier: Game.Runtime::RewardConfigSO
+  unlocks:
+  - feature: 0
+    level: 2
+  - feature: 1
+    level: 3
+  - feature: 2
+    level: 6
+  - feature: 3
+    level: 9
+  firstGiftGoal: 3
+  giftGoal: 5
+  giftHint: 2
+  adMultiply: 3
+  keyTiers:
+  - key: 3
+    hint: 1
+  - key: 6
+    hint: 1
+  - key: 9
+    hint: 2
+  - key: 15
+    hint: 3
+  moreTier:
+    key: 9
+    hint: 2
+  taskLevel: 3
+  taskItem: 60
+  taskDaily: 1
+  taskHint: 3
+  wheelValues: 0600000001000000030000000100000004000000020000000200000001000000
+  spinPerDay: 6
+  albumStep: 5

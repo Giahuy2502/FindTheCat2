@@ -1,0 +1,6 @@
+{
+    "name": "Game.Editor",
+    "references": ["Game.Runtime", "Game.Rule", "Unity.Addressables", "Unity.Addressables.Editor", "Unity.TextMeshPro", "UnityEngine.UI", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}

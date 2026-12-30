@@ -1,0 +1,109 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ecfa5cab1799914a9e5575096d9655c, type: 3}
+  m_Name: MapDataSO
+  m_EditorClassIdentifier: Game.Runtime::MapDataSO
+  levels:
+  - mapId: 1
+    itemIds: 0d0000000c0000000e0000000f00000010000000120000001300000009000000060000000a00000016000000000000000100000002000000040000000700000011000000140000001500000019000000
+    sideACount: 0
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 2
+    itemIds: 
+    sideACount: 0
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 3
+    itemIds: 
+    sideACount: 0
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 4
+    itemIds: 
+    sideACount: 6
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 5
+    itemIds: 
+    sideACount: 10
+    sideBCount: 0
+    isHard: 1
+    isFlip: 0
+  - mapId: 6
+    itemIds: 
+    sideACount: 6
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 7
+    itemIds: 
+    sideACount: 0
+    sideBCount: 8
+    isHard: 0
+    isFlip: 0
+  - mapId: 8
+    itemIds: 
+    sideACount: 8
+    sideBCount: 0
+    isHard: 0
+    isFlip: 0
+  - mapId: 9
+    itemIds: 
+    sideACount: 0
+    sideBCount: 8
+    isHard: 0
+    isFlip: 0
+  - mapId: 10
+    itemIds: 
+    sideACount: 6
+    sideBCount: 6
+    isHard: 1
+    isFlip: 0
+  loopMaps: 0100000003000000020000000400000005000000060000000700000008000000090000000a000000
+  mapInfos:
+  - mapId: 1
+    itemCount: 26
+    spotCount: 17
+  - mapId: 2
+    itemCount: 30
+    spotCount: 13
+  - mapId: 3
+    itemCount: 33
+    spotCount: 12
+  - mapId: 4
+    itemCount: 27
+    spotCount: 11
+  - mapId: 5
+    itemCount: 45
+    spotCount: 12
+  - mapId: 6
+    itemCount: 27
+    spotCount: 15
+  - mapId: 7
+    itemCount: 27
+    spotCount: 12
+  - mapId: 8
+    itemCount: 27
+    spotCount: 12
+  - mapId: 9
+    itemCount: 27
+    spotCount: 12
+  - mapId: 10
+    itemCount: 50
+    spotCount: 16
+  keyFromLevel: 6
+  keyPerLevel: 3

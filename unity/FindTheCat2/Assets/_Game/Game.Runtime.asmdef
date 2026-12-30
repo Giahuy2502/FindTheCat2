@@ -1,0 +1,5 @@
+{
+    "name": "Game.Runtime",
+    "references": ["Game.Rule", "Unity.Addressables", "Unity.ResourceManager", "Unity.InputSystem", "Unity.TextMeshPro", "UnityEngine.UI", "DOTween.Modules"],
+    "autoReferenced": true
+}

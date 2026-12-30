@@ -1,0 +1,326 @@
+{
+ "mapId": 9,
+ "mapName": "Pumpkin Farm",
+ "items": [
+  {
+   "x": -5.52,
+   "y": 4.685,
+   "touchX": -0.01,
+   "touchY": 0.075,
+   "radius": 0.26,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -4.87,
+   "y": 3.255,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.24,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -3.37,
+   "y": 1.99,
+   "touchX": 0.0,
+   "touchY": -0.02,
+   "radius": 0.29,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -1.02,
+   "y": 4.42,
+   "touchX": -0.02,
+   "touchY": -0.01,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 1.18,
+   "y": 4.4,
+   "touchX": -0.01,
+   "touchY": 0.01,
+   "radius": 0.28,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 1.43,
+   "y": 2.645,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.26,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -0.27,
+   "y": 2.15,
+   "touchX": -0.02,
+   "touchY": -0.01,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 1.11,
+   "y": 2.185,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.28,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 3.08,
+   "y": 2.045,
+   "touchX": -0.01,
+   "touchY": 0.005,
+   "radius": 0.31,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 3.91,
+   "y": 3.305,
+   "touchX": -0.01,
+   "touchY": 0.075,
+   "radius": 0.29,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 5.03,
+   "y": 5.415,
+   "touchX": -0.01,
+   "touchY": 0.005,
+   "radius": 0.28,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 5.53,
+   "y": 3.36,
+   "touchX": -0.01,
+   "touchY": -0.01,
+   "radius": 0.24,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 4.73,
+   "y": 2.445,
+   "touchX": -0.01,
+   "touchY": 0.005,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 5.45,
+   "y": 1.58,
+   "touchX": -0.01,
+   "touchY": 0.01,
+   "radius": 0.3,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -2.62,
+   "y": -0.89,
+   "touchX": -0.02,
+   "touchY": 0.01,
+   "radius": 0.28,
+   "isCut": true,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -3.05,
+   "y": -2.95,
+   "touchX": -0.01,
+   "touchY": 0.33,
+   "radius": 0.24,
+   "isCut": true,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -4.64,
+   "y": -1.545,
+   "touchX": -0.01,
+   "touchY": 0.015,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -4.12,
+   "y": -3.65,
+   "touchX": -0.01,
+   "touchY": 0.01,
+   "radius": 0.28,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 4.25,
+   "y": -4.83,
+   "touchX": -0.01,
+   "touchY": 0.01,
+   "radius": 0.24,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 0.5,
+   "y": -4.575,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.24,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 0.28,
+   "y": -2.365,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.24,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -1.62,
+   "y": -4.335,
+   "touchX": -0.01,
+   "touchY": -0.005,
+   "radius": 0.26,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 4.48,
+   "y": -1.67,
+   "touchX": 0.0,
+   "touchY": -0.01,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 4.93,
+   "y": -2.29,
+   "touchX": -0.01,
+   "touchY": 0.0,
+   "radius": 0.28,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": -5.67,
+   "y": -4.645,
+   "touchX": -0.01,
+   "touchY": 0.015,
+   "radius": 0.3,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 2.33,
+   "y": -5.295,
+   "touchX": -0.02,
+   "touchY": 0.035,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  },
+  {
+   "x": 3.38,
+   "y": 0.545,
+   "touchX": 0.0,
+   "touchY": -0.015,
+   "radius": 0.27,
+   "isCut": false,
+   "popX": 0.0,
+   "popY": 0.0
+  }
+ ],
+ "spots": [
+  {
+   "x": -1.12,
+   "y": -3.38
+  },
+  {
+   "x": 0.13,
+   "y": -3.03
+  },
+  {
+   "x": -0.37,
+   "y": -0.25
+  },
+  {
+   "x": 0.68,
+   "y": -0.19
+  },
+  {
+   "x": 2.48,
+   "y": 0.13
+  },
+  {
+   "x": 3.73,
+   "y": -2.98
+  },
+  {
+   "x": 4.53,
+   "y": -3.85
+  },
+  {
+   "x": 5.38,
+   "y": -3.85
+  },
+  {
+   "x": 1.08,
+   "y": -4.83
+  },
+  {
+   "x": -2.67,
+   "y": -1.98
+  },
+  {
+   "x": 2.83,
+   "y": -4.93
+  },
+  {
+   "x": 5.95,
+   "y": -3.98
+  }
+ ]
+}
