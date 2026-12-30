@@ -66,6 +66,8 @@ public static class LevelImporter
         MapFile map = JsonUtility.FromJson<MapFile>(File.ReadAllText(folder + "level_import.json"));
         Material material = AssetDatabase.LoadAssetAtPath<Material>(NORMAL_MATERIAL);
         Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        RenderSettings.skybox = null;                        // project 2D, khong de bau troi mac dinh cua 3D
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
         Level level = new GameObject("Level").AddComponent<Level>();
         Transform root = AddChild(level.transform, "Root", Vector2.zero);
 

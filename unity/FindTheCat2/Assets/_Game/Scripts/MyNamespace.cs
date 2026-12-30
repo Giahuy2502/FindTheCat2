@@ -23,6 +23,7 @@ namespace MyNamespace
 
     public static class Variables
     {
+        public const string GAME_SCENE = "Game";
         public const string UI_PATH = "UI/";
         public const string LEVEL_ADDRESS = "Level";
         public const string SAVE_KEY = "PlayerData";

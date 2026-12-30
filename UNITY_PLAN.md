@@ -1,6 +1,6 @@
 # Thiết kế bản Unity
 
-Project: `unity/FindTheCat2`, Unity 6000.3.28f1. Demo đã chuyển xong, chơi được trong Editor.
+Project: `unity/FindTheCat2`, Unity 6000.3.28f1, project **2D dùng Built-in Render Pipeline** (không dùng URP). Demo đã chuyển xong, chơi được trong Editor.
 
 File này ghi **quy ước và lý do**, không chép lại code. Muốn biết code chạy thế nào thì đọc code. Cách chơi và giao diện theo demo (`concepts/demo/src`), chỗ khác demo ghi ở mục 12.
 
@@ -87,12 +87,12 @@ Level            component Level (object gốc duy nhất)
 ```
 
 - Không để Camera, AudioListener, EventSystem, Canvas hay manager trong scene level.
-- Không thêm scene level vào Build Settings, level đi qua Addressables.
+- Build Settings chỉ có `Loading` rồi tới `Game`. Không thêm scene level, level đi qua Addressables.
 - Bát, cá, chìa khóa không nằm sẵn trong scene, lấy từ pool rồi đặt vào `Spots`.
 - Script trong scene level không kéo thả được object của `Game.unity`, để `LevelManager` truyền vào.
 - Level tải xong tự ẩn trong `Awake`, chỉ hiện khi `OnInit` chạy. Chơi lại cùng tranh thì không tải lại scene, nên level có script riêng phải trả mọi thứ về ban đầu trong `OnInit()`.
 - **Thứ tự trong `mainItems` và `spots` là id lưu trong save: chỉ thêm vào cuối, không đổi thứ tự, không xóa giữa chừng.**
-- Đang mở `LevelX.unity` mà bấm Play thì game chạy từ `Game.unity` và vào thẳng tranh đó.
+- Đang mở `LevelX.unity` mà bấm Play thì game chạy từ `Loading.unity` và vào thẳng tranh đó.
 
 ### 4.2 Cấu hình và luật sinh level
 
@@ -124,11 +124,16 @@ Level            component Level (object gốc duy nhất)
 - Quá 8 dp mới tính là kéo. Đã có ngón thứ hai thì nhấc tay không tính là chạm. Ngón đặt xuống trên nút UI thì bỏ qua tới khi nhấc.
 - Mức nhỏ nhất là cảnh phủ kín phần dưới thanh trên. Các mức zoom khác chỉnh ở `CameraController` trong `Game.unity`.
 - Chạm tay vào màn hình thì dừng chuyển động camera ngay.
+- Camera tắt HDR và MSAA, không có đèn, không đổ bóng.
 - Rung màn là rung object cha `CameraRig`, không phá vị trí đang kéo.
 
 ---
 
 ## 6. Luồng game và tải level
+
+**Mở game:** `Loading.unity` chạy đầu tiên, thật nhẹ. `LoadingManager` mở `Game.unity` chồng lên, thanh nạp chạy theo tiến độ thật của `Game.unity` và level sắp chơi, xong thì gọi `GameManager.EnterGame()`. Màn hình che kín rồi mới gỡ scene Loading. Khởi tạo SDK, đăng nhập sau này để ở đây.
+
+**Đổi màn:** mọi lần đổi màn đi qua `UIController.CoCover()` và `CoUncover()`. `CanvasTransition` khoét một lỗ hình mặt, bát, tim hoặc sao: thu nhỏ tới khi kín, đổi màn, rồi phóng to ra, mỗi chiều 0,5 giây. Tải quá 0,4 giây thì hiện thanh nạp. Thêm hình: xuất bằng `export_wipe.py`, kéo vào ô `shapes`. Hình phải đủ mập ở giữa, dẹt như con cá thì phải phóng rất to mới mở hết.
 
 `OnMain` → `Loading` → `Playing` → `EndGame` → `OnMain`
 
@@ -144,6 +149,7 @@ Level            component Level (object gốc duy nhất)
 
 - Mỗi màn, mỗi popup là một class kế thừa `UICanvas`, prefab **trùng tên class** trong `Resources/UI`, chỉ nạp khi mở lần đầu.
 - `UICanvas` có ô `layer`, `isPopup`, `card` (tấm bảng nảy khi mở), `safeArea` (phần tránh tai thỏ).
+- Hàng nút dưới Home xếp theo thứ tự mở khóa: Wheel, Daily, Keys, Tasks. Đổi level mở khóa thì xếp lại nút.
 - Năm lớp trong `Game.unity`: CanvasScreen 0, CanvasEffect 10, CanvasPopup 20, CanvasEffectTop 25, CanvasCover 30.
 - `CanvasScaler` cỡ chuẩn **480 × 854**, chế độ Expand. 1 px của demo bằng 1 đơn vị, số trong `style.css` dùng thẳng.
 - Chuỗi popup ở Home do `UIController.CoHomePopups()` chạy từng cái: hộp quà, mốc chìa khóa, tính năng mới. Popup không tự gọi popup sau.
@@ -160,7 +166,7 @@ Level            component Level (object gốc duy nhất)
 - Nhịp tìm được vật: hình nguyên con bật ra tại chỗ, 0,48 giây sau bay về ô đếm, 0,91 giây thì tới. Vật cuối bay ra giữa màn trước.
 - **Dữ liệu đổi ngay lúc chạm**, hiệu ứng chạy sau, nên bấm nhanh nhiều vật không phải chờ.
 - Cảnh lật thì hình bật ra cũng lật.
-- Daily đen trắng dùng shader `Game/SpriteGray`. Tìm được thì đổi về material thường để vật lên màu.
+- Daily đen trắng dùng shader `Game/SpriteGray`. Shader mới viết theo Built-in (`UnityCG.cginc`), không dùng thư viện của URP. Tìm được thì đổi về material thường để vật lên màu.
 - `OnDespawn()` là chỗ dừng tween. Quên là vật đã về pool mà vẫn tự di chuyển.
 - Số lượng chuẩn bị sẵn đặt ở `PoolControl` trong `Game.unity`.
 
@@ -224,7 +230,6 @@ Level            component Level (object gốc duy nhất)
 | Chỗ | Demo | Unity |
 |---|---|---|
 | Nhận quà | Bấm Claim mới cộng, tắt trang là mất | Cộng và lưu trước khi hiện popup |
-| Hàng nút dưới Home | Daily, Wheel, Tasks, Keys | Theo thứ tự mở khóa: Wheel, Daily, Keys, Tasks. Đổi level mở khóa thì xếp lại nút |
 | Ảnh nhỏ treo ở Home | Phóng rất gần | Thấy rộng hơn |
 | Khoảng cách chữ | Sát | Thoáng hơn |
 

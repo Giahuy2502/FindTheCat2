@@ -42,7 +42,7 @@ box('clock',60,40,'background:#2b3a86;border:3px solid #2f211b;box-shadow:inset 
 box('film',48,8,'background:repeating-linear-gradient(90deg,#fff6e2d0 0 11px,#0000 11px 24px)')
 box('bar_frame',60,28,f'{ink}border-radius:14px;background:#fff',(15,0,15,0))
 box('bar_fill',40,22,'border-radius:11px;background:#fff',(11,0,11,0))
-box('load_fill',112,24,'background:repeating-linear-gradient(-55deg,#ee7360 0 14px,#ffd9cf 14px 28px)')
+# load_fill.png tao bang make_load_fill.py: be rong phai dung boi so cua soc thi ghep moi lien
 box('ring',160,160,'border-radius:50%;border:8px solid #6fdc3a;box-shadow:0 0 0 2.5px #1d5c12,inset 0 0 0 2.5px #1d5c12')
 box('flash',128,128,'border-radius:50%;background:radial-gradient(circle,#fff,#fff9 40%,#fff0 70%)')
 box('glow',256,256,'background:radial-gradient(#ffcf7a70,#0000 62%)')

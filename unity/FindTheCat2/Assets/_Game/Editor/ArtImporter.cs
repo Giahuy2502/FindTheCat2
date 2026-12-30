@@ -62,6 +62,11 @@ public class ArtImporter : AssetPostprocessor
         importer.SetTextureSettings(settings);
         importer.maxTextureSize = 2048;
         importer.textureCompression = TextureImporterCompression.CompressedHQ;
+        if (Path.GetFileName(assetPath).StartsWith("Wipe_"))      // anh khoang cach, nen la vien bi gon
+        {
+            importer.textureCompression = TextureImporterCompression.Uncompressed;
+            return;
+        }
         SetMobile(importer, "Android", isBackground);
         SetMobile(importer, "iPhone", isBackground);
     }

@@ -18,14 +18,6 @@ public class UIController : Singleton<UIController>
     private RewardManager RewardManager => RewardManager.Instance;
     private CanvasGamePlay GamePlay => UIManager.GetUI<CanvasGamePlay>();
 
-    // man chao luc mo game
-    public IEnumerator CoSplash()
-    {
-        CanvasSplash splash = UIManager.Open<CanvasSplash>();
-        yield return splash.CoLoad();
-        splash.Close(0.45f);
-    }
-
     // mo Home, isLevelUp thi co hieu ung them anh moi len day
     public void ShowHome(bool isLevelUp)
     {

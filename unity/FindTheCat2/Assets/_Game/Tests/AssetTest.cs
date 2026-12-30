@@ -60,4 +60,20 @@ public class AssetTest
             }
         }
     }
+
+    // mo app phai vao Loading truoc, va khong co scene level trong Build Settings
+    [Test]
+    public void BuildScenes_LoadingThenGame()
+    {
+        string[] names = EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => System.IO.Path.GetFileNameWithoutExtension(scene.path)).ToArray();
+        CollectionAssert.AreEqual(new[] { "Loading", "Game" }, names);
+    }
+
+    // project 2D dung Built-in, them URP vao thi shader va vat lieu hien tai khong ve duoc
+    [Test]
+    public void RenderPipeline_IsBuiltIn()
+    {
+        Assert.IsNull(UnityEngine.Rendering.GraphicsSettings.defaultRenderPipeline);
+        Assert.IsNull(QualitySettings.renderPipeline);
+    }
 }

@@ -12,6 +12,8 @@ public class DataManager : Singleton<DataManager>
 
     public PlayerData PlayerData => playerData;
     public MapDataSO MapDataSO => mapDataSO;
+    // tien do tai truoc, LoadingManager ve len thanh nap. Tai loi cung tinh la xong, vao level se bao sau
+    public float PreloadProgress => nextSlot.IsDone ? 1f : nextSlot.Progress;
 
     // goi trong luc hien man thang: tai truoc tranh ke tiep, scene do tu an cho toi khi duoc choi
     public void PreloadLevel(int mapId)

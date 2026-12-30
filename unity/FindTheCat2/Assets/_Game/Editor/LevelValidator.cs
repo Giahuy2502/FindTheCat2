@@ -99,6 +99,7 @@ public static class LevelValidator
             errors.Add(name + ": phai co dung 1 object goc gan Level");
             return;
         }
+        if (RenderSettings.skybox != null) errors.Add(name + ": con bau troi 3D, vao Window > Rendering > Lighting > Environment de bo");
         if (level.GetComponentInChildren<Camera>(true) != null) errors.Add(name + ": co Camera trong scene level");
         if (level.GetComponentInChildren<Canvas>(true) != null) errors.Add(name + ": co Canvas trong scene level");
         if (level.GetComponentInChildren<UnityEngine.EventSystems.EventSystem>(true) != null) errors.Add(name + ": co EventSystem trong scene level");

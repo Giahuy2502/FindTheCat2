@@ -15,7 +15,7 @@ Assets/_Game
 ├── Extensions        Singleton, Pooling (GameUnit, PoolControl, SimplePool), UIManager (UICanvas, UIManager)
 ├── Resources/UI      Prefab canvas, tên trùng tên class
 ├── ScriptableObject  MapDataSO, RewardConfigSO, DailyConfigSO...
-├── Scenes            Game.unity, luôn mở: manager, camera, canvas
+├── Scenes            Loading.unity (chạy đầu tiên), Game.unity (luôn mở: manager, camera, canvas)
 ├── Prefabs           Item (đồ phụ), Effect, UI
 ├── Audio, Fonts, Materials, Shaders
 ├── Editor, Tests     Công cụ dựng và kiểm tra level, test
@@ -38,6 +38,8 @@ Assets/_Game
 - `PlayerData` lưu JSON vào `PlayerPrefs`: lưu khi tìm được vật, dùng kính lúp, thắng, và trong `OnApplicationPause`.
 - Con số cân bằng để trong ScriptableObject, không viết cứng trong code.
 - Chỉ giữ level đang chơi và level tải trước trong bộ nhớ, không kéo hình hay vật của level vào ScriptableObject hay `Game.unity`.
+- Project 2D, Built-in Render Pipeline. Không thêm URP.
+- Mọi lần đổi màn đi qua `UIController.CoCover()` và `CoUncover()`.
 - Màn dọc, chừa tai thỏ bằng `Screen.safeArea`.
 
 ### Chi tiết trong `UNITY_PLAN.md`

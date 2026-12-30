@@ -25,20 +25,30 @@ public class GameManager : Singleton<GameManager>
         DataManager.PlayerData.LoadData();
     }
 
-    // mo man chao, xong thi vao Home hoac vao thang level 1
-    private void Start() => playRoutine = StartCoroutine(CoBoot());
-
-    // man chao vua du de tai truoc level sap choi
-    private IEnumerator CoBoot()
+    // tai truoc level trong luc scene Loading con hien
+    private void Start()
     {
         SoundManager.Instance.ChangeSound(SoundID.Music, 1f);
         PreloadCurrentLevel();
-        yield return UIController.CoSplash();
+    }
+
+    // LoadingManager goi khi tai xong. onCovered chay luc man hinh da kin, de go scene Loading
+    public void EnterGame(Action onCovered) => playRoutine = StartCoroutine(CoEnterGame(onCovered));
+
+    // che man Loading roi vao Home, lan dau thi vao thang level 1
+    private IEnumerator CoEnterGame(Action onCovered)
+    {
+        yield return UIController.CoCover();
+        onCovered?.Invoke();
         PlayerSaveData save = DataManager.PlayerData.Save;
         LevelConfig testConfig = GetTestConfig();
         if (testConfig != null) Play(testConfig);
-        else if (save.isTutorialDone || save.level > 1) GoHome();
-        else PlayGame();                                      // lan dau vao thang level 1
+        else if (save.isTutorialDone || save.level > 1)
+        {
+            GoHome();
+            yield return UIController.CoUncover();
+        }
+        else PlayGame();
     }
 
     // trong Editor, bam Play khi dang mo LevelX thi choi luon tranh do. Ban build luon tra ve null
